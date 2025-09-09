@@ -1,0 +1,89 @@
+header {
+    background: #010235;
+    color: #ffffff;
+    padding-top: 30px;
+    min-height: 70pt;
+    border-bottom: red 3px solid;
+}
+
+body { 
+    font: 15px/1.5 Arial, Helvetica,sans-serif;
+    padding: 0;
+    margin: 0;
+    background-image: url(faded_gallery-OfdOEdGYiuk-unsplash.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+} 
+.container {
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    display: inline;
+}
+ul {
+    margin: 0;
+    padding: 0;
+}
+header a{
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+header li{
+    /* float: left; */
+    display: flex;
+    justify-content: right;
+    padding: 0 20px 0 20px;
+}
+header #branding{
+    float: left;
+    width: 50%;
+}
+header #branding h1 {
+    margin: 0;
+}
+header nav{
+    float: right;
+    margin-top: 10px;
+    padding: auto;
+}
+header .highlight, header .current a{
+    color: red;
+    font-weight: bold;
+}
+header a:hover{
+    color: black;
+    font-weight: bold;
+}
+header ul{
+    float: right;
+    display: flex;
+    justify-content: right;
+    padding: 5px;
+    width: auto;
+}
+aside#sidebar{
+    float: right;
+    width: 30%;
+    margin-top: 5px;
+}
+aside#indexsidebar{
+    float: right;
+    width: 50%;
+}
+footer{
+    padding: 10px;
+    margin-top: 10px;
+    color: white;
+    text-align: center;
+    nav-down: current;
+}
+@media screen and (max-width: 768px){
+    body {
+        font-size: 14px;
+        width: 100%;
+        page-orientation: landscape;
+    }
+}
