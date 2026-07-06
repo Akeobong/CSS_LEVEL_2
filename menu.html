@@ -3,36 +3,40 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Restaurant Menu</title>
+        <title>Menu - All You Can Eat</title>
+        <link rel="icon" type="image/jpeg" href="./img/restaurant.jpg">
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <header>
             <div class="container">
                 <div id="branding">
-                    <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+                    <img src="./img/restaurant.jpg" alt="All You Can Eat Logo" class="restaurant-logo">
+                    <div>
+                        <h1><span class="highlight">All You Can Eat®</span></h1>
+                        <p class="tagline">Premium Dining Experience</p>
+                    </div>
                 </div> 
                 <nav>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="about.html">About</a></li>
                         <li class="current"><a href="menu.html">Menu</a></li>
-                        <li><a href="ordering_system.html">Order Here</a></li>
-                        <li><a href="reservation1.html">Reservations</a></li>
+                        <li><a href="ordering_system.html">Order</a></li>
+                        <li><a href="reservation1.html">Reserve</a></li>
                         <li><a href="customerfeedback.html">Feedback</a></li>
-                        <li><a href="Map.html">Map</a></li>
+                        <li><a href="Map.html">Location</a></li>
                     </ul>
                 </nav>
             </div>
         </header>
-        <!-- <style>
-            .menu-category { margin: 20px 0; }
-            .menu-item { display: none; }
-            .menu-item.active { display: block; }
-        </style> -->
-    </head>
-    <body>
-        <h1>Our Menu</h1>
+
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Our Delicious Menu</h1>
+                <p>Explore our carefully curated selection of authentic cuisine</p>
+            </div>
+        </section>
         <!-- <div class="menu-category" data-category="appetizers">Appetizers</div>
         <div class="menu-category" data-category="mains">Main Courses</div>
         <div class="menu-category" data-category="desserts">Desserts</div>
@@ -71,97 +75,103 @@
                 </form>
             </div>
         </section> -->
-        <button class="button_1"><a href="search.html">Search Menu</a></button>
-        <section id="main">
+        <section id="showcase">
             <div class="container">
-                <article id="main-col">
-                    <h1 class="page-title">Menu</h1>
-                    <ul id="menu">
-                        <div>
-                        <li>
+                <article id="main-col" style="width: 100%;">
+                    <h2>Signature Dishes</h2>
+                    <div class="menu-grid">
+                        <div class="menu-item-card">
+                            <img src="img/Rice and stew.jpg" alt="Rice and Stew">
                             <h3>Rice and Stew</h3>
-                            <!-- <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Inventore voluptatibus dolorem pariatur nemo,
-                                 mollitia iusto laboriosam quisquam atque repudiandae voluptatem alias nihil eos ratione exercitationem
-                                  voluptates ipsam rem, perspiciatis suscipit?</p> -->
-                                  <h1><img src="img/Rice and stew.jpg" width="50%" alt="Rice and Stew">
-                                <p>Pricing: $1.99</p>
-                        </li>
-                        <li>
-                            <h3>Jollof rice</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, provident, nam illum iste accusamus facere odit 
-                                veritatis ab numquam voluptate commodi impedit temporibus facilis asperiores dolor. Ab atque minus laboriosam?</p> -->
-                                <h1><img src="img/Jollof rice.jpg" width="50%" alt="Jollof rice">
-                                <p>Pricing: $2.49</p>
-                        </li>
-                        <li>
-                            <h3>Swallow</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Swallow.jpg" width="50%" alt="Restaurant">
-                                <p>Pricing: $2.99</p>
-                        </li>
-                        <li>
-                            <h3>Spaghetti</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Spaghetti.jpg" width="50%" alt="Spaghetti">
-                                <p>Pricing: $2.99</p>
-                        </li>
-                        <li>
-                            <h3>Beans</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Beans.jpg" width="50%" alt="Beans">
-                                <p>Pricing: $1.49</p>
-                        </li>
-                        <li>
-                            <h3>Fried Rice</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Friedrice.jpg" width="50%" alt="Fried rice">
-                                <p>Pricing: $2.99</p>
-                        </li>
-                        <li>
-                            <h3>Soft Drinks/Soda</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Drinks.jpg" width="50%" alt="Soda drinks/Soda">
-                                <p>Pricing: $0.49</p>
-                        </li>
-                        <li>
-                            <h3>Alcohol</h3>
-                            <!-- <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis praesentium necessitatibus ipsum laborum incidunt 
-                                quos, blanditiis quis non iste at, aspernatur aut velit cumque perspiciatis impedit! Incidunt at numquam dignissimos!</p> -->
-                                <h1><img src="img/Spirit.jpg" width="50%" alt="Alcohol">
-                                <p>Pricing: $6.49</p>
-                        </li>
+                            <p>Classic comfort food with aromatic rice and flavorful stew</p>
+                            <p class="price">₦1,500</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
                         </div>
-                    </ul>
-                </article>
-                <aside id="sidebar">
-                    <div class="dark">
-                        <h3>Get a Quote</h3>
-                        <form class="quote">
-                            <div>
-                                <label>Name</label><br>
-                                <input type="text" placeholder="Name">
-                            </div>
-                            <div>
-                                <label>Email</label><br>
-                                <input type="email" placeholder="Email Address">
-                            </div>
-                            <div>
-                                <label>Message</label><br>
-                                <textarea placeholder="Message"></textarea>
-                            </div>
-                            <button class="button_1" type="submit">Send</button>
-                        </form>
+                        <div class="menu-item-card">
+                            <img src="img/Jollof rice.jpg" alt="Jollof rice">
+                            <h3>Jollof Rice</h3>
+                            <p>Authentic West African rice dish with rich, savory flavors</p>
+                            <p class="price">₦1,800</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Swallow.jpg" alt="Swallow">
+                            <h3>Swallow</h3>
+                            <p>Traditional delicacy paired with savory soups</p>
+                            <p class="price">₦2,500</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Spaghetti.jpg" alt="Spaghetti">
+                            <h3>Spaghetti</h3>
+                            <p>Perfectly cooked pasta with delicious sauce</p>
+                            <p class="price">₦1,200</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Beans.jpg" alt="Beans">
+                            <h3>Beans</h3>
+                            <p>Nutritious and delicious protein-rich dish</p>
+                            <p class="price">₦900</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Friedrice.jpg" alt="Fried rice">
+                            <h3>Fried Rice</h3>
+                            <p>Aromatic rice with fresh vegetables and spices</p>
+                            <p class="price">₦1,500</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Drinks.jpg" alt="Soft Drinks">
+                            <h3>Soft Drinks/Soda</h3>
+                            <p>Refreshing beverages to complement your meal</p>
+                            <p class="price">₦500</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
+                        <div class="menu-item-card">
+                            <img src="img/Spirit.jpg" alt="Alcohol">
+                            <h3>Premium Beverages</h3>
+                            <p>Fine selection of spirits and drinks</p>
+                            <p class="price">₦4,500</p>
+                            <a href="ordering_system.html" class="btn btn-primary">Order Now</a>
+                        </div>
                     </div>
-                </aside>
+                </article>
             </div>
         </section>
+
+        <section id="cta">
+            <div class="container">
+                <h2>Ready to Order?</h2>
+                <p>Browse our full menu and place your order now</p>
+                <a href="ordering_system.html" class="btn btn-large">Start Ordering</a>
+            </div>
+        </section>
+
         <footer>
-            <p>All you can eat&reg; Restaurants, Copyrights &copy; 2024</p>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>About Us</h4>
+                        <p>Premium all-you-can-eat restaurant offering exceptional dining experiences.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="menu.html">Menu</a></li>
+                            <li><a href="ordering_system.html">Order Online</a></li>
+                            <li><a href="reservation1.html">Reservations</a></li>
+                            <li><a href="Map.html">Location</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Contact</h4>
+                        <p>Email: akeobongakai15@gmail.com<br>Phone: 09023876781</p>
+                    </div>
+                </div>
+                <p class="copyright">All You Can Eat® Restaurants &copy; 2024. All rights reserved.</p>
+            </div>
         </footer>
 <script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
 </script>

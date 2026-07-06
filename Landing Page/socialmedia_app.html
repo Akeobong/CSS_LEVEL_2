@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle - Close Connections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        circle: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            orange: '#f97316',
+                            blue: '#3b82f6',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'bounce-slight': 'bounceSlight 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        bounceSlight: {
+                            '0%, 100%': { transform: 'translateY(-5%)' },
+                            '50%': { transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .story-ring {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #ef4444 100%);
+            padding: 3px;
+            border-radius: 50%;
+        }
+        .story-ring-viewed {
+            background: #e5e7eb;
+            padding: 3px;
+            border-radius: 50%;
+        }
+        .dark .story-ring-viewed {
+            background: #374151;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .like-animation {
+            animation: likePop 0.3s ease-out;
+        }
+        @keyframes likePop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+            margin: 0 2px;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden fixed top-0 w-full z-50 glass-panel border-b border-gray-200 dark:border-slate-800">
+        <div class="flex items-center justify-between px-4 h-14">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-circle-500 to-accent-purple rounded-xl flex items-center justify-center">
+                    <i class="fas fa-circle-nodes text-white text-sm"></i>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">Circle</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+                <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-800 transition-colors relative">
+                    <i class="fas fa-bell"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen pt-14 lg:pt-0">
+        
+        <!-- Left Sidebar (Navigation) -->
+        <nav class="hidden lg:flex flex-col w-64 fixed h-full border-r border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-950 z-40">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-circle-500 to-accent-purple rounded-xl flex items-center justify-center shadow-lg shadow-circle-500/20">
+                        <i class="fas fa-circle-nodes text-white"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight">Circle</span>
+                </div>
+
+                <div class="space-y-2">
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 bg-circle-50 dark:bg-circle-500/10 text-circle-600 dark:text-circle-500 rounded-xl font-medium transition-all">
+                        <i class="fas fa-home text-lg"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl font-medium transition-all">
+                        <i class="fas fa-compass text-lg"></i>
+                        <span>Explore</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl font-medium transition-all">
+                        <i class="fas fa-video text-lg"></i>
+                        <span>Reels</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl font-medium transition-all">
+                        <i class="fas fa-envelope text-lg"></i>
+                        <span>Messages</span>
+                        <span class="ml-auto bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">3</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl font-medium transition-all">
+                        <i class="fas fa-heart text-lg"></i>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 px-4 py-3 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl font-medium transition-all">
+                        <i class="fas fa-bookmark text-lg"></i>
+                        <span>Saved</span>
+                    </a>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-200 dark:border-slate-800">
+                    <h3 class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Close Friends</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl cursor-pointer transition-colors">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                                <span class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white dark:border-slate-950 rounded-full"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium text-sm truncate">Sarah Chen</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Active now</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl cursor-pointer transition-colors">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                                <span class="absolute -bottom-1 -right-1 w-3 h-3 bg-gray-400 border-2 border-white dark:border-slate-950 rounded-full"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium text-sm truncate">Mike Johnson</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">2h ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl cursor-pointer transition-colors">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                                <span class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 border-2 border-white dark:border-slate-950 rounded-full"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-medium text-sm truncate">Emma Wilson</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Active now</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto p-6 border-t border-gray-200 dark:border-slate-800">
+                <div class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl cursor-pointer transition-colors" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon dark:hidden text-lg"></i>
+                    <i class="fas fa-sun hidden dark:block text-lg text-yellow-400"></i>
+                    <span class="font-medium dark:hidden">Dark Mode</span>
+                    <span class="font-medium hidden dark:block">Light Mode</span>
+                </div>
+                <div class="flex items-center gap-3 px-4 py-3 hover:bg-gray-100 dark:hover:bg-slate-900 rounded-xl cursor-pointer transition-colors mt-2">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-sm">Alex Morgan</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">@alexm</p>
+                    </div>
+                    <i class="fas fa-ellipsis-h text-gray-400"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-64 lg:mr-80 pb-20 lg:pb-0">
+            
+            <!-- Stories Section -->
+            <div class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 sticky top-0 lg:top-0 z-30">
+                <div class="max-w-2xl mx-auto px-4 py-4">
+                    <div class="flex gap-4 overflow-x-auto hide-scrollbar">
+                        <!-- My Story -->
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer group">
+                            <div class="relative w-16 h-16">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop" class="w-full h-full rounded-full object-cover p-0.5 bg-gray-200 dark:bg-slate-700">
+                                <div class="absolute bottom-0 right-0 w-5 h-5 bg-circle-500 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">
+                                    <i class="fas fa-plus text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">Your Story</span>
+                        </div>
+
+                        <!-- Other Stories -->
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer" onclick="viewStory('sarah')">
+                            <div class="story-ring">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">Sarah</span>
+                        </div>
+
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer" onclick="viewStory('mike')">
+                            <div class="story-ring-viewed">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">Mike</span>
+                        </div>
+
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer" onclick="viewStory('emma')">
+                            <div class="story-ring">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">Emma</span>
+                        </div>
+
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer" onclick="viewStory('david')">
+                            <div class="story-ring-viewed">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">David</span>
+                        </div>
+
+                        <div class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer" onclick="viewStory('lisa')">
+                            <div class="story-ring">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop" class="w-14 h-14 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <span class="text-xs text-gray-600 dark:text-gray-400">Lisa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="max-w-2xl mx-auto px-4 py-6 space-y-6">
+                
+                <!-- Create Post -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-200 dark:border-slate-800 p-4 mb-6">
+                    <div class="flex gap-3">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1">
+                            <input type="text" placeholder="What's on your mind, Alex?" 
+                                   class="w-full bg-gray-100 dark:bg-slate-800 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-circle-500 transition-all"
+                                   onclick="openCreatePost()">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-slate-800">
+                        <div class="flex gap-1">
+                            <button class="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-colors text-sm text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-image text-accent-purple"></i>
+                                <span class="hidden sm:inline">Photo</span>
+                            </button>
+                            <button class="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-colors text-sm text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-video text-accent-pink"></i>
+                                <span class="hidden sm:inline">Video</span>
+                            </button>
+                            <button class="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition-colors text-sm text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-map-marker-alt text-accent-orange"></i>
+                                <span class="hidden sm:inline">Location</span>
+                            </button>
+                        </div>
+                        <button class="px-4 py-1.5 bg-circle-500 text-white rounded-full text-sm font-medium hover:bg-circle-600 transition-colors">
+                            Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Post 1 -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-200 dark:border-slate-800 overflow-hidden animate-slide-up">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="story-ring cursor-pointer" onclick="viewStory('sarah')">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm hover:underline cursor-pointer">Sarah Chen</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">2 hours ago • <i class="fas fa-user-friends text-gray-400"></i> Close Friends</p>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-2">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+
+                    <div class="px-4 pb-3">
+                        <p class="text-sm leading-relaxed mb-3">Finally tried that new hiking trail! The view was absolutely worth the 5am wake up call 🌄✨ Nothing beats morning hikes with good company.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=600&fit=crop" class="w-full aspect-square object-cover cursor-pointer hover:opacity-95 transition-opacity">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=600&fit=crop" class="w-full aspect-square object-cover cursor-pointer hover:opacity-95 transition-opacity">
+                    </div>
+
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-4">
+                                <button onclick="toggleLike(this)" class="group flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart text-xl group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm">234</span>
+                                </button>
+                                <button class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">
+                                    <i class="far fa-comment text-xl"></i>
+                                    <span class="text-sm">42</span>
+                                </button>
+                                <button class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-circle-500 transition-colors">
+                                    <i class="far fa-paper-plane text-xl"></i>
+                                </button>
+                            </div>
+                            <button class="text-gray-600 dark:text-gray-400 hover:text-accent-purple transition-colors">
+                                <i class="far fa-bookmark text-xl"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex gap-2 text-sm">
+                                <span class="font-semibold">Mike Johnson</span>
+                                <span class="text-gray-600 dark:text-gray-400">Those views are incredible! Which trail is this?</span>
+                            </div>
+                            <div class="flex gap-2 text-sm">
+                                <span class="font-semibold">Sarah Chen</span>
+                                <span class="text-gray-600 dark:text-gray-400">@Mike It's the Eagle Peak trail! Highly recommend for sunrise 🌅</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-gray-100 dark:border-slate-800 flex gap-3">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex-1 relative">
+                                <input type="text" placeholder="Add a comment..." class="w-full bg-gray-100 dark:bg-slate-800 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-circle-500 pr-10">
+                                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-circle-500 font-semibold text-sm hover:text-circle-600">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 2 - Family Event -->
+                <article class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-gray-200 dark:border-slate-800 overflow-hidden animate-slide-up">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="story-ring-viewed cursor-pointer">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover border-2 border-white dark:border-slate-900">
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm hover:underline cursor-pointer">Emma Wilson</h3>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">5 hours ago • <i class="fas fa-home text-gray-400"></i> Family Only</p>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-2">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+
+                    <div class="px-4 pb-3">
+                        <p class="text-sm leading-relaxed mb-3">Mom's birthday dinner! 🎂🎉 So grateful to have such an amazing family. Love you all! 💕</p>
+                    </div>
+
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&h=500&fit=crop" class="w-full aspect-video object-cover">
+                        <div class="absolute bottom-4 left-4 flex -space-x-2">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900" title="Sarah">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900" title="Mike">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900" title="David">
+                            <div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-gray-200 dark:bg-slate-700 flex items-center justify-center text-xs font-medium">+5</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-4">
+                                <button onclick="toggleLike(this)" class="group flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="far fa-heart text-xl group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-sm">89</span>
+                                </button>
+                                <button class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">
+                                    <i class="far fa-comment text-xl"></i>
+                                    <span class="text-sm">12</span>
+                                </button>
+                                <button class="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-circle-500 transition-colors">
+                                    <i class="far fa-paper-plane text-xl"></i>
+                                </button>
+                            </div>
+                            <button class="text-gray-600 dark:text-gray-400 hover:text-accent-purple transition-colors">
+                                <i class="far fa-bookmark text-xl"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-circle-50 dark:bg-circle-500/10 rounded-xl p-3 mb-3">
+                            <div class="flex items-center gap-2 text-xs text-circle-600 dark:text-circle-400 mb-1">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span class="font-medium">Family Event</span>
+                            </div>
+                            <p class="text-sm text-gray-700 dark:text-gray-300">Birthday Celebration • January 15th</p>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-gray-100 dark:border-slate-800 flex gap-3">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex-1 relative">
+                                <input type="text" placeholder="Write a birthday message..." class="w-full bg-gray-100 dark:bg-slate-800 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-circle-500 pr-10">
+                                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-circle-500 font-semibold text-sm hover:text-circle-600">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 - Memory -->
+                <article class="bg-gradient-to-br from-accent-purple/5 to-accent-pink/5 dark:from-accent-purple/10 dark:to-accent-pink/10 rounded-2xl shadow-sm border border-gray-200 dark:border-slate-800 overflow-hidden animate-slide-up">
+                    <div class="p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center">
+                            <i class="fas fa-history text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-sm">On This Day</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">3 years ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="px-4 pb-4">
+                        <div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-8 h-8 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-semibold text-sm">Alex Morgan</h4>
+                                    <p class="text-xs text-gray-500">January 20, 2021</p>
+                                </div>
+                            </div>
+                            <p class="text-sm mb-3">First family road trip! 🚗💨 Colorado bound!</p>
+                            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&h=400&fit=crop" class="w-full rounded-lg object-cover aspect-video">
+                            
+                            <div class="mt-4 flex gap-3">
+                                <button class="flex-1 py-2 bg-circle-500 text-white rounded-lg text-sm font-medium hover:bg-circle-600 transition-colors">
+                                    <i class="fas fa-share mr-2"></i>Share Memory
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 dark:border-slate-700 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Suggestions & Activity) -->
+        <aside class="hidden xl:block w-80 fixed right-0 h-full border-l border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-6 overflow-y-auto">
+            <div class="space-y-6">
+                
+                <!-- Upcoming Events -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-sm">Upcoming Events</h3>
+                        <a href="#" class="text-xs text-circle-500 hover:text-circle-600 font-medium">See All</a>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex gap-3 p-3 bg-gray-50 dark:bg-slate-900 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                            <div class="w-12 h-12 bg-accent-purple/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-birthday-cake text-accent-purple"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-medium text-sm truncate">Sarah's Birthday</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Tomorrow • 7:00 PM</p>
+                                <div class="flex -space-x-1 mt-1">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" class="w-5 h-5 rounded-full border border-white dark:border-slate-900">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop" class="w-5 h-5 rounded-full border border-white dark:border-slate-900">
+                                    <span class="text-xs text-gray-500 ml-2">+3 going</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 p-3 bg-gray-50 dark:bg-slate-900 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                            <div class="w-12 h-12 bg-accent-blue/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-video text-accent-blue"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-medium text-sm truncate">Family Video Call</h4>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Sunday • 6:00 PM</p>
+                                <button class="mt-1 text-xs bg-circle-500 text-white px-2 py-0.5 rounded-full">Join</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suggested Connections -->
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-semibold text-sm">Suggested for You</h3>
+                        <a href="#" class="text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">View All</a>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-medium text-sm">James Wilson</h4>
+                                    <p class="text-xs text-gray-500">2 mutual friends</p>
+                                </div>
+                            </div>
+                            <button class="text-circle-500 hover:bg-circle-50 dark:hover:bg-circle-500/10 p-2 rounded-full transition-colors">
+                                <i class="fas fa-user-plus"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                                <div>
+                                    <h4 class="font-medium text-sm">Lisa Park</h4>
+                                    <p class="text-xs text-gray-500">3 mutual friends</p>
+                                </div>
+                            </div>
+                            <button class="text-circle-500 hover:bg-circle-50 dark:hover:bg-circle-500/10 p-2 rounded-full transition-colors">
+                                <i class="fas fa-user-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div>
+                    <h3 class="font-semibold text-sm mb-4">Recent Activity</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex gap-3">
+                            <div class="w-2 h-2 bg-circle-500 rounded-full mt-1.5 flex-shrink-0"></div>
+                            <p class="text-gray-600 dark:text-gray-400"><span class="font-medium text-gray-900 dark:text-gray-100">Mike</span> liked your photo</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-2 h-2 bg-accent-blue rounded-full mt-1.5 flex-shrink-0"></div>
+                            <p class="text-gray-600 dark:text-gray-400"><span class="font-medium text-gray-900 dark:text-gray-100">Sarah</span> commented on your post</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="w-2 h-2 bg-accent-purple rounded-full mt-1.5 flex-shrink-0"></div>
+                            <p class="text-gray-600 dark:text-gray-400"><span class="font-medium text-gray-900 dark:text-gray-100">Emma</span> shared a memory with you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Links -->
+                <div class="pt-6 border-t border-gray-200 dark:border-slate-800 text-xs text-gray-400 space-y-2">
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="hover:underline">About</a>
+                        <span>•</span>
+                        <a href="#" class="hover:underline">Privacy</a>
+                        <span>•</span>
+                        <a href="#" class="hover:underline">Terms</a>
+                        <span>•</span>
+                        <a href="#" class="hover:underline">Help</a>
+                    </div>
+                    <p>© 2024 Circle Social</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 z-50 pb-safe">
+        <div class="flex items-center justify-around h-16">
+            <a href="#" class="flex flex-col items-center gap-1 text-circle-600 dark:text-circle-500 p-2">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-[10px] font-medium">Home</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-600 dark:text-gray-400 p-2">
+                <i class="fas fa-compass text-xl"></i>
+                <span class="text-[10px] font-medium">Explore</span>
+            </a>
+            <button onclick="openCreatePost()" class="flex flex-col items-center justify-center -mt-6">
+                <div class="w-14 h-14 bg-gradient-to-br from-circle-500 to-accent-purple rounded-full flex items-center justify-center shadow-lg shadow-circle-500/30 text-white">
+                    <i class="fas fa-plus text-2xl"></i>
+                </div>
+            </button>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-600 dark:text-gray-400 p-2 relative">
+                <i class="fas fa-envelope text-xl"></i>
+                <span class="absolute -top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center font-bold">3</span>
+                <span class="text-[10px] font-medium">Messages</span>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-600 dark:text-gray-400 p-2">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-[10px] font-medium">Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Story Viewer Modal -->
+    <div id="storyModal" class="fixed inset-0 bg-black z-50 hidden">
+        <div class="relative h-full flex items-center justify-center">
+            <!-- Progress Bar -->
+            <div class="absolute top-4 left-4 right-4 flex gap-1">
+                <div class="h-1 bg-white/30 rounded-full flex-1 overflow-hidden">
+                    <div class="h-full bg-white w-full animate-[width_5s_linear]"></div>
+                </div>
+            </div>
+            
+            <!-- Header -->
+            <div class="absolute top-8 left-4 right-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img id="storyAvatar" src="" class="w-10 h-10 rounded-full border-2 border-white">
+                    <div>
+                        <h3 id="storyUsername" class="text-white font-semibold text-sm">Username</h3>
+                        <p class="text-white/70 text-xs">2h ago</p>
+                    </div>
+                </div>
+                <button onclick="closeStory()" class="text-white p-2">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Story Content -->
+            <img id="storyImage" src="" class="max-h-full max-w-full object-contain">
+            
+            <!-- Navigation -->
+            <div class="absolute inset-y-0 left-0 w-1/3" onclick="previousStory()"></div>
+            <div class="absolute inset-y-0 right-0 w-1/3" onclick="nextStory()"></div>
+
+            <!-- Reply Input -->
+            <div class="absolute bottom-8 left-4 right-4">
+                <div class="relative">
+                    <input type="text" placeholder="Reply to story..." class="w-full bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-4 py-3 text-white placeholder-white/70 focus:outline-none focus:bg-white/30">
+                    <button class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-circle-500 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-hidden animate-slide-up">
+            <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-slate-800">
+                <h3 class="font-semibold text-lg">Create Post</h3>
+                <button onclick="closeCreatePost()" class="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-4 max-h-[60vh] overflow-y-auto">
+                <div class="flex gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h4 class="font-semibold text-sm">Alex Morgan</h4>
+                        <select class="text-xs bg-gray-100 dark:bg-slate-800 rounded-lg px-2 py-1 mt-1 border-none focus:ring-0 cursor-pointer">
+                            <option>🌎 Public</option>
+                            <option>👥 Friends</option>
+                            <option>👨‍👩‍👧‍👦 Family Only</option>
+                            <option>⭐ Close Friends</option>
+                            <option>🔒 Only Me</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <textarea id="postContent" placeholder="What's on your mind?" class="w-full h-32 resize-none border-none focus:ring-0 text-lg placeholder-gray-400 bg-transparent"></textarea>
+                
+                <div id="imagePreview" class="hidden relative mt-4 rounded-xl overflow-hidden">
+                    <img src="" class="w-full h-48 object-cover">
+                    <button onclick="removeImage()" class="absolute top-2 right-2 w-8 h-8 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-black/70">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="mt-4 p-3 border border-gray-200 dark:border-slate-700 rounded-xl">
+                    <p class="text-sm font-medium mb-2">Add to your post</p>
+                    <div class="flex gap-2">
+                        <button onclick="selectImage()" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-accent-purple hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-accent-pink hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-accent-orange hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+                        <button class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center text-accent-blue hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-user-tag"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-gray-200 dark:border-slate-800">
+                <button onclick="submitPost()" class="w-full py-3 bg-circle-500 text-white rounded-xl font-semibold hover:bg-circle-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" id="postButton">
+                    Post
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-xl transform -translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle text-circle-500"></i>
+        <span id="toastMessage">Action successful</span>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Check saved theme
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        // Story Viewer
+        const stories = {
+            'sarah': {
+                username: 'Sarah Chen',
+                avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop',
+                image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=1200&fit=crop'
+            },
+            'mike': {
+                username: 'Mike Johnson',
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop',
+                image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=1200&fit=crop'
+            },
+            'emma': {
+                username: 'Emma Wilson',
+                avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop',
+                image: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&h=1200&fit=crop'
+            },
+            'david': {
+                username: 'David Kim',
+                avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop',
+                image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&h=1200&fit=crop'
+            },
+            'lisa': {
+                username: 'Lisa Park',
+                avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop',
+                image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&h=1200&fit=crop'
+            }
+        };
+
+        let currentStory = null;
+
+        function viewStory(user) {
+            currentStory = user;
+            const story = stories[user];
+            document.getElementById('storyUsername').textContent = story.username;
+            document.getElementById('storyAvatar').src = story.avatar;
+            document.getElementById('storyImage').src = story.image;
+            document.getElementById('storyModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStory() {
+            document.getElementById('storyModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function nextStory() {
+            const keys = Object.keys(stories);
+            const currentIndex = keys.indexOf(currentStory);
+            if (currentIndex < keys.length - 1) {
+                viewStory(keys[currentIndex + 1]);
+            } else {
+                closeStory();
+            }
+        }
+
+        function previousStory() {
+            const keys = Object.keys(stories);
+            const currentIndex = keys.indexOf(currentStory);
+            if (currentIndex > 0) {
+                viewStory(keys[currentIndex - 1]);
+            }
+        }
+
+        // Like Functionality
+        function toggleLike(button) {
+            const icon = button.querySelector('i');
+            const count = button.querySelector('span');
+            let currentCount = parseInt(count.textContent);
+            
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas', 'text-red-500', 'like-animation');
+                count.textContent = currentCount + 1;
+                button.classList.add('text-red-500');
+                button.classList.remove('text-gray-600', 'dark:text-gray-400');
+            } else {
+                icon.classList.remove('fas', 'text-red-500', 'like-animation');
+                icon.classList.add('far');
+                count.textContent = currentCount - 1;
+                button.classList.remove('text-red-500');
+                button.classList.add('text-gray-600', 'dark:text-gray-400');
+            }
+        }
+
+        // Create Post Modal
+        function openCreatePost() {
+            document.getElementById('createPostModal').classList.remove('hidden');
+            document.getElementById('createPostModal').classList.add('flex');
+            document.getElementById('postContent').focus();
+        }
+
+        function closeCreatePost() {
+            document.getElementById('createPostModal').classList.add('hidden');
+            document.getElementById('createPostModal').classList.remove('flex');
+            document.getElementById('postContent').value = '';
+            removeImage();
+        }
+
+        function selectImage() {
+            // Simulate image selection
+            document.getElementById('imagePreview').classList.remove('hidden');
+            document.getElementById('imagePreview').querySelector('img').src = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop';
+        }
+
+        function removeImage() {
+            document.getElementById('imagePreview').classList.add('hidden');
+        }
+
+        function submitPost() {
+            const content = document.getElementById('postContent').value;
+            if (!content.trim()) {
+                showToast('Please write something first');
+                return;
+            }
+            
+            closeCreatePost();
+            showToast('Post shared successfully!');
+            
+            // Simulate adding post to feed
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('-translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('-translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        document.getElementById('createPostModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeCreatePost();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeStory();
+                closeCreatePost();
+            }
+        });
+
+        // Simulate real-time notifications
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                // Randomly show notification indicator
+                console.log('New notification');
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All You Can Eat® | Premium Dining Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --primary-dark: #FFC700;
+            --secondary: #1a1a1a;
+            --accent: #FF6B35;
+            --text: #333;
+            --text-light: #666;
+            --bg: #fafafa;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            color: var(--primary);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .scroll-indicator i {
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: var(--white);
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .welcome-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .welcome-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(10px);
+        }
+
+        .info-card h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .info-item div strong {
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item div {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .welcome-image {
+            position: relative;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .welcome-image:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Why Choose Us */
+        .features {
+            background: linear-gradient(to bottom, var(--bg), var(--white));
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: var(--secondary);
+            color: var(--white);
+            position: relative;
+        }
+
+        .menu .section-header h2 {
+            color: var(--white);
+        }
+
+        .menu .section-header h2::after {
+            background: var(--primary);
+        }
+
+        .menu .section-header p {
+            color: #aaa;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: var(--primary);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            background: linear-gradient(135deg, #333, #444);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .menu-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Order Section */
+        .order {
+            background: var(--bg);
+        }
+
+        .order-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .order-list {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s ease;
+        }
+
+        .order-item:hover {
+            background: var(--bg);
+            border-radius: 10px;
+        }
+
+        .order-item-info h4 {
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .order-item-info span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .order-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Portion selector styling + hover */
+        .order-controls select {
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: var(--white);
+            color: var(--secondary);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+            margin-right: 0.5rem;
+        }
+
+        .order-controls select:hover,
+        .order-controls select:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+
+        .cart {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .cart h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        /* Reservation Section */
+        .reservation {
+            background: linear-gradient(135deg, var(--secondary), #2a2a2a);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reservation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,215,0,0.1), transparent);
+            border-radius: 50%;
+        }
+
+        .reservation .section-header h2 {
+            color: var(--white);
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* Make select dropdown options readable on dark background */
+        .form-group select {
+            background: var(--white);
+            color: var(--secondary);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .form-group select option {
+            background: var(--white);
+            color: var(--secondary);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Feedback Section */
+        .feedback {
+            background: var(--white);
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feedback-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-stars i {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .rating-stars i.active,
+        .rating-stars i:hover {
+            color: var(--primary);
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--bg);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .location-info {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .location-info h3 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+        }
+
+        .location-detail {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .location-detail i {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-top: 0.2rem;
+        }
+
+        .location-detail h4 {
+            color: var(--secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .location-detail p {
+            color: var(--text-light);
+        }
+
+        .map-container {
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e0e0e0, #f0f0f0);
+            flex-direction: column;
+            color: var(--text-light);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h60v60H0z" fill="none"/><path d="M0 60L60 0" stroke="rgba(255,215,0,0.05)" stroke-width="1"/></svg>');
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta p {
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .welcome-grid,
+            .feedback-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cart {
+                position: static;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .reservation-form {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Receipt / Invoice styles */
+        .receipt-modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            padding: 2rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .receipt-modal.open {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .receipt {
+            width: 760px;
+            max-width: 100%;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.25);
+            padding: 2rem;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .receipt .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .receipt .brand {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .receipt .brand .logo-icon { width: 56px; height: 56px; font-size: 1.25rem; }
+
+        .receipt h3 { margin: 0; font-size: 1.25rem; color: var(--secondary); }
+        .receipt p.small { margin: 0; color: var(--text-light); font-size: 0.9rem; }
+
+        .receipt table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .receipt th, .receipt td { text-align: left; padding: 0.6rem 0; border-bottom: 1px dashed #eee; }
+        .receipt th { color: var(--text-light); font-weight: 600; }
+        .receipt .qty { width: 60px; text-align: center; }
+        .receipt .price, .receipt .total { text-align: right; }
+
+        .receipt .summary { display: flex; justify-content: flex-end; margin-top: 1rem; gap: 1rem; }
+        .receipt .summary .line { width: 320px; display: flex; justify-content: space-between; color: var(--secondary); font-weight: 600; }
+
+        .receipt .actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.25rem; }
+
+        @media print {
+            body * { visibility: hidden; }
+            .receipt, .receipt * { visibility: visible; }
+            .receipt { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+            .receipt-modal { background: transparent; }
+        }
+
+        /* Ensure action buttons inside receipts are visible on white background */
+        .receipt .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+        }
+
+        .receipt .btn-outline i { color: var(--secondary); }
+
+        .receipt .btn-outline:hover {
+            background: rgba(255,107,53,0.08);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Small outline button for cart remove actions */
+        .cart .btn-outline {
+            padding: 0.25rem 0.45rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            color: var(--secondary);
+            border: 1px solid rgba(0,0,0,0.06);
+            background: transparent;
+        }
+
+        .cart .btn-outline i { color: var(--secondary); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hamburger"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>All You Can Eat®</h1>
+                    <span>Premium Dining Experience</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#reserve">Reserve</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Indulge in Excellence</h2>
+            <p>Experience the finest all-you-can-eat dining at unbeatable prices</p>
+            <div class="hero-buttons">
+                <a href="#order" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i> Order Now
+                </a>
+                <a href="#reserve" class="btn btn-outline">
+                    <i class="fas fa-calendar-check"></i> Make a Reservation
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="welcome" id="about">
+        <div class="container">
+            <div class="welcome-grid">
+                <div class="welcome-content fade-in">
+                    <h3>Welcome to All You Can Eat®</h3>
+                    <p>Discover culinary excellence at affordable prices. Located in the heart of Ikorodu at Caleb University, our restaurant offers an unforgettable dining experience that combines quality, variety, and exceptional service.</p>
+                    <p>Since 2024, we've been dedicated to satisfying our customers with premium dining experiences, featuring authentic Nigerian cuisine and international favorites prepared by our expert chefs.</p>
+                    
+                    <div class="info-card">
+                        <h4><i class="fas fa-map-marker-alt"></i> Visit Us</h4>
+                        <div class="info-item">
+                            <i class="fas fa-location-dot"></i>
+                            <div>
+                                <strong>Address</strong>
+                                Caleb University, Ikorodu, Ibadan-Ijebu Ode Rd, Imota, Lagos State, Nigeria
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                09023876781 | 09055728672 | 08023094946 | 08068547464
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                akeobongakai15@gmail.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+                <!-- Reservation Receipt Modal -->
+                <div id="reservation-receipt-modal" class="receipt-modal" role="dialog" aria-hidden="true">
+                    <div class="receipt" role="document">
+                        <div class="head">
+                            <div class="brand">
+                                <div class="logo-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div>
+                                    <h3>Reservation Confirmation</h3>
+                                    <p class="small">All You Can Eat® — Reservation Receipt</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <p class="small">Reservation No: <strong id="reservation-order-no">R-00000</strong></p>
+                                <p class="small">Created: <strong id="reservation-date"></strong></p>
+                            </div>
+                        </div>
+
+                        <table aria-label="Reservation details">
+                            <tbody>
+                                <tr><th>Name</th><td id="reservation-name"></td></tr>
+                                <tr><th>Email</th><td id="reservation-email"></td></tr>
+                                <tr><th>Date & Time</th><td id="reservation-datetime"></td></tr>
+                                <tr><th>Guests</th><td id="reservation-guests"></td></tr>
+                                <tr><th>Requests</th><td id="reservation-requests"></td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="document.getElementById('reservation-receipt-modal').classList.remove('open')"><i class="fas fa-times"></i> Close</button>
+                            <button class="btn btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Receipt Modal -->
+                <div id="feedback-receipt-modal" class="receipt-modal" role="dialog" aria-hidden="true">
+                    <div class="receipt" role="document">
+                        <div class="head">
+                            <div class="brand">
+                                <div class="logo-icon"><i class="fas fa-comment-dots"></i></div>
+                                <div>
+                                    <h3>Feedback Received</h3>
+                                    <p class="small">Thank you for helping us improve</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <p class="small">Receipt ID: <strong id="feedback-receipt-id">F-00000</strong></p>
+                                <p class="small">Date: <strong id="feedback-date"></strong></p>
+                            </div>
+                        </div>
+
+                        <table aria-label="Feedback details">
+                            <tbody>
+                                <tr><th>Name</th><td id="feedback-name"></td></tr>
+                                <tr><th>Email</th><td id="feedback-email"></td></tr>
+                                <tr><th>Rating</th><td id="feedback-rating"></td></tr>
+                                <tr><th>Message</th><td id="feedback-message"></td></tr>
+                            </tbody>
+                        </table>
+
+                        <div class="actions">
+                            <button class="btn btn-primary" onclick="document.getElementById('feedback-receipt-modal').classList.remove('open')"><i class="fas fa-times"></i> Close</button>
+                        </div>
+                    </div>
+                </div>
+
+    <!-- Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose Us?</h2>
+                <p>Experience the difference with our commitment to excellence</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Quality Service</h3>
+                    <p>Exceptional service delivered by our professional and courteous staff, ensuring every visit is memorable.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Chefs</h3>
+                    <p>Talented culinary professionals crafting delicious, authentic dishes with passion and precision.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Diverse Cuisines</h3>
+                    <p>Enjoy a wide variety of high-quality global cuisines, from local Nigerian favorites to international dishes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Delicious Menu</h2>
+                <p>Explore our carefully curated selection of authentic cuisine</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-bowl-rice"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Rice and Stew</h3>
+                            <span class="price">₦1,500</span>
+                        </div>
+                        <p>Classic comfort food with aromatic rice and flavorful stew</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Rice and Stew', 1500)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Jollof Rice</h3>
+                            <span class="price">₦1,800</span>
+                        </div>
+                        <p>Authentic West African rice dish with rich, savory flavors</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Jollof Rice', 1800)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Swallow & Soup</h3>
+                            <span class="price">₦2,500</span>
+                        </div>
+                        <p>Traditional delicacy paired with savory soups</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Swallow', 2500)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-bacon"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Spaghetti</h3>
+                            <span class="price">₦1,200</span>
+                        </div>
+                        <p>Perfectly cooked pasta with delicious sauce</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Spaghetti', 1200)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Beans</h3>
+                            <span class="price">₦900</span>
+                        </div>
+                        <p>Nutritious and delicious protein-rich dish</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Beans', 900)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-bowl-food"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Fried Rice</h3>
+                            <span class="price">₦1,500</span>
+                        </div>
+                        <p>Aromatic rice with fresh vegetables and spices</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Fried Rice', 1500)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Soft Drinks</h3>
+                            <span class="price">₦500</span>
+                        </div>
+                        <p>Refreshing beverages to complement your meal</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Soft Drinks', 500)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item fade-in">
+                    <div class="menu-item-image">
+                        <i class="fas fa-wine-glass"></i>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Premium Beverages</h3>
+                            <span class="price">₦4,500</span>
+                        </div>
+                        <p>Fine selection of spirits and drinks</p>
+                        <button class="btn btn-primary btn-small" onclick="addToCart('Premium Beverages', 4500)">
+                            <i class="fas fa-plus"></i> Order Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order" id="order">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Order Online</h2>
+                <p>Quick and easy ordering from your favorite restaurant</p>
+            </div>
+            <div class="order-container">
+                <div class="order-list fade-in">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">Select Your Items</h3>
+                    <div id="order-items">
+                        <!-- Order items will be populated here -->
+                    </div>
+                </div>
+                <div class="cart fade-in">
+                    <h3>Your Order</h3>
+                    <div id="cart-items">
+                        <p style="color: #999; text-align: center; padding: 2rem 0;">Your cart is empty</p>
+                    </div>
+                    <div class="cart-total" id="cart-total" style="display: none;">
+                        <span>Total:</span>
+                        <span id="total-amount">₦0</span>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="completeOrder()">
+                        <i class="fas fa-check"></i> Complete Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section class="reservation" id="reserve">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Reserve Your Table</h2>
+                <p>Book your perfect dining experience with us</p>
+            </div>
+            <form class="reservation-form fade-in" onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="res_name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="res_email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" name="res_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <input type="time" name="res_time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <select name="res_guests" required>
+                        <option value="">Select number of guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6+">6+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Requests (Optional)</label>
+                    <textarea name="res_requests" rows="3" placeholder="Any special dietary needs or requests?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-calendar-check"></i> Confirm Reservation
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback" id="feedback">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>We Value Your Feedback</h2>
+                <p>Help us improve by sharing your experience</p>
+            </div>
+            <div class="feedback-grid">
+                <div class="feedback-content fade-in">
+                    <h3>Share Your Experience</h3>
+                    <p>Your feedback helps us provide even better service. Please take a moment to tell us about your visit.</p>
+                    
+                    <form onsubmit="handleFeedback(event)" style="margin-top: 2rem;">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" name="fb_name" placeholder="Enter your name" required style="border: 1px solid #ddd; color: var(--text);">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" name="fb_email" placeholder="Enter your email" required style="border: 1px solid #ddd; color: var(--text);">
+                        </div>
+                        <div class="form-group">
+                            <label>Overall Rating</label>
+                            <div class="rating-stars">
+                                <i class="fas fa-star" onclick="setRating(1)"></i>
+                                <i class="fas fa-star" onclick="setRating(2)"></i>
+                                <i class="fas fa-star" onclick="setRating(3)"></i>
+                                <i class="fas fa-star" onclick="setRating(4)"></i>
+                                <i class="fas fa-star" onclick="setRating(5)"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Feedback</label>
+                            <textarea name="fb_message" rows="4" placeholder="Please share your thoughts about your experience..." required style="border: 1px solid #ddd; color: var(--text);"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Feedback
+                        </button>
+                    </form>
+                </div>
+                <div class="fade-in">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800" alt="Restaurant Atmosphere" style="width: 100%; border-radius: 20px; box-shadow: var(--shadow);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="location">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Find Us</h2>
+                <p>Visit our location at Caleb University</p>
+            </div>
+            <div class="location-grid">
+                <div class="location-info fade-in">
+                    <h3>All You Can Eat® Restaurant</h3>
+                    
+                    <div class="location-detail">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Caleb University<br>Ikorodu, Ibadan-Ijebu Ode Road<br>Imota, Lagos State, Nigeria</p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Contact Information</h4>
+                            <p>Phone: 09023876781<br>Email: akeobongakai15@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Monday - Sunday<br>10:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                        <h4 style="margin-bottom: 1rem;">Ready to Visit?</h4>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <a href="#reserve" class="btn btn-primary">
+                                <i class="fas fa-calendar"></i> Make a Reservation
+                            </a>
+                            <a href="#order" class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);">
+                                <i class="fas fa-shopping-bag"></i> Order Online
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container fade-in">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-location-dot"></i>
+                        <h3>Interactive Map</h3>
+                        <p>Caleb University, Imota, Lagos</p>
+                        <a href="https://maps.google.com/?q=Caleb+University+Imota" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fas fa-external-link-alt"></i> Open in Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Experience Excellence?</h2>
+            <p>Visit us today and discover why thousands of customers choose All You Can Eat®</p>
+            <a href="#reserve" class="btn btn-primary" style="font-size: 1.1rem; padding: 1.25rem 3rem;">
+                <i class="fas fa-calendar-check"></i> Make a Reservation
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>All You Can Eat®</h3>
+                    <p>Premium all-you-can-eat restaurant offering exceptional dining experiences since 2024. Committed to excellence in every dish we serve.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#menu"><i class="fas fa-chevron-right"></i> Our Menu</a></li>
+                        <li><a href="#order"><i class="fas fa-chevron-right"></i> Order Online</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#reserve"><i class="fas fa-chevron-right"></i> Reservations</a></li>
+                        <li><a href="#order"><i class="fas fa-chevron-right"></i> Online Ordering</a></li>
+                        <li><a href="#feedback"><i class="fas fa-chevron-right"></i> Feedback</a></li>
+                        <li><a href="#location"><i class="fas fa-chevron-right"></i> Find Location</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:09023876781"><i class="fas fa-phone"></i> 09023876781</a></li>
+                        <li><a href="mailto:akeobongakai15@gmail.com"><i class="fas fa-envelope"></i> Email Us</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Open Daily 10AM-10PM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 All You Can Eat® Restaurants. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for Excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Active section highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Cart functionality
+        let cart = [];
+
+        const menuItems = [
+            { name: 'Rice and Stew', price: 1500, hasPortion: true },
+            { name: 'Jollof Rice', price: 1800, hasPortion: true },
+            { name: 'Swallow', price: 2500, hasPortion: true },
+            { name: 'Spaghetti', price: 1200, hasPortion: true },
+            { name: 'Beans', price: 900, hasPortion: true },
+            { name: 'Fried Rice', price: 1500, hasPortion: true },
+            { name: 'Cold Drinks', price: 500, hasPortion: false },
+            { name: 'Premium Beverages', price: 4500, hasPortion: false }
+        ];
+
+        function renderOrderItems() {
+            const container = document.getElementById('order-items');
+            container.innerHTML = menuItems.map((item, index) => `
+                <div class="order-item">
+                    <div class="order-item-info">
+                        <h4>${item.name}</h4>
+                        <span>₦${item.price.toLocaleString()}</span>
+                    </div>
+                    <div class="order-controls">
+                        ${item.hasPortion ? `
+                        <select id="portion-${index}" style="margin-right:0.5rem; padding:0.5rem; border-radius:8px;">
+                            <option value="1">Regular</option>
+                            <option value="0.75">Small</option>
+                            <option value="1.5">Large</option>
+                        </select>
+                        ` : ''}
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span id="qty-${index}">1</span>
+                            <button class="qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+                        <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="addToCart('${item.name}', ${item.price}, ${index})">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateQuantity(index, change) {
+            const qtyEl = document.getElementById(`qty-${index}`);
+            let qty = parseInt(qtyEl.textContent) + change;
+            if (qty < 1) qty = 1;
+            qtyEl.textContent = qty;
+        }
+
+        function addToCart(name, price, index) {
+            let quantity = 1;
+            let portionLabel = 'Regular';
+            let unitPrice = price;
+
+            if (index !== undefined) {
+                quantity = parseInt(document.getElementById(`qty-${index}`).textContent);
+                const portionEl = document.getElementById(`portion-${index}`);
+                if (portionEl) {
+                    const multiplier = parseFloat(portionEl.value) || 1;
+                    portionLabel = portionEl.options[portionEl.selectedIndex].text || 'Regular';
+                    unitPrice = Math.round(price * multiplier);
+                }
+            }
+
+            // combine by name+portion so different portions are separate
+            const existingItem = cart.find(item => item.name === name && item.portion === portionLabel);
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ name, basePrice: price, unitPrice, quantity, portion: portionLabel });
+            }
+            renderCart();
+
+            // Visual feedback
+            const btn = event.target.closest('button');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Added';
+            btn.style.background = '#28a745';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = '';
+            }, 1000);
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const totalAmount = document.getElementById('total-amount');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="color: #999; text-align: center; padding: 2rem 0;">Your cart is empty</p>';
+                cartTotal.style.display = 'none';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item" style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                    <div style="flex:1;">
+                        <span>${item.name}${item.portion && item.portion !== 'Regular' ? ' ('+item.portion+')' : ''} x${item.quantity}</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                        <span>₦${(item.unitPrice * item.quantity).toLocaleString()}</span>
+                        <button class="btn btn-outline" onclick="removeFromCart(${index})" title="Remove"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
+            totalAmount.textContent = `₦${total.toLocaleString()}`;
+            cartTotal.style.display = 'flex';
+        }
+
+        function completeOrder() {
+            if (cart.length === 0) {
+                alert('Please add items to your cart first!');
+                return;
+            }
+
+            // Build receipt data
+            const receiptEl = document.getElementById('receipt');
+            const itemsContainer = document.getElementById('receipt-items');
+            const orderNumberEl = document.getElementById('receipt-order-no');
+            const dateEl = document.getElementById('receipt-date');
+            const subtotalEl = document.getElementById('receipt-subtotal');
+            const taxEl = document.getElementById('receipt-tax');
+            const totalEl = document.getElementById('receipt-total');
+
+            // Populate header
+            const now = new Date();
+            orderNumberEl.textContent = `#${Math.floor(100000 + Math.random() * 900000)}`;
+            dateEl.textContent = now.toLocaleString();
+
+            // Populate items (include remove button)
+            itemsContainer.innerHTML = cart.map((i, idx) => `
+                <tr>
+                    <td>${i.name}${i.portion && i.portion !== 'Regular' ? ' ('+i.portion+')' : ''}</td>
+                    <td class="qty">${i.quantity}</td>
+                    <td class="price">₦${i.unitPrice.toLocaleString()}</td>
+                    <td class="total">₦${(i.unitPrice * i.quantity).toLocaleString()}</td>
+                    <td style="text-align:center;"><button class="btn btn-outline" onclick="removeFromCart(${idx})" title="Remove"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+
+            const subtotal = cart.reduce((s, it) => s + (it.unitPrice * it.quantity), 0);
+            const tax = Math.round(subtotal * 0.075); // 7.5% example tax/service
+            const grandTotal = subtotal + tax;
+
+            subtotalEl.textContent = `₦${subtotal.toLocaleString()}`;
+            taxEl.textContent = `₦${tax.toLocaleString()}`;
+            totalEl.textContent = `₦${grandTotal.toLocaleString()}`;
+
+            // Show modal
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('open');
+        }
+
+        function printReceipt() {
+            window.print();
+            // After print, clear cart and close modal
+            cart = [];
+            renderCart();
+            closeReceipt();
+        }
+
+        function closeReceipt() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('open');
+        }
+
+        // Initialize order items
+        renderOrderItems();
+
+        function removeFromCart(index) {
+            if (index >= 0 && index < cart.length) {
+                cart.splice(index, 1);
+                renderCart();
+                // If receipt modal is open, refresh its contents
+                const modal = document.getElementById('receipt-modal');
+                if (modal && modal.classList.contains('open')) {
+                    if (cart.length === 0) {
+                        modal.classList.remove('open');
+                    } else {
+                        // regenerate receipt display
+                        const itemsContainer = document.getElementById('receipt-items');
+                        itemsContainer.innerHTML = cart.map((i, idx) => `
+                            <tr>
+                                <td>${i.name}${i.portion && i.portion !== 'Regular' ? ' ('+i.portion+')' : ''}</td>
+                                <td class="qty">${i.quantity}</td>
+                                <td class="price">₦${i.unitPrice.toLocaleString()}</td>
+                                <td class="total">₦${(i.unitPrice * i.quantity).toLocaleString()}</td>
+                                <td style="text-align:center;"><button class="btn btn-outline" onclick="removeFromCart(${idx})" title="Remove"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        `).join('');
+
+                        const subtotalEl = document.getElementById('receipt-subtotal');
+                        const taxEl = document.getElementById('receipt-tax');
+                        const totalEl = document.getElementById('receipt-total');
+                        const subtotal = cart.reduce((s, it) => s + (it.unitPrice * it.quantity), 0);
+                        const tax = Math.round(subtotal * 0.075);
+                        const grandTotal = subtotal + tax;
+                        subtotalEl.textContent = `₦${subtotal.toLocaleString()}`;
+                        taxEl.textContent = `₦${tax.toLocaleString()}`;
+                        totalEl.textContent = `₦${grandTotal.toLocaleString()}`;
+                    }
+                }
+            }
+        }
+
+        // Form handlers
+        function handleReservation(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const name = form.querySelector('input[name="res_name"]').value;
+            const email = form.querySelector('input[name="res_email"]').value;
+            const date = form.querySelector('input[name="res_date"]').value;
+            const time = form.querySelector('input[name="res_time"]').value;
+            const guests = form.querySelector('select[name="res_guests"]').value;
+            const requests = form.querySelector('textarea[name="res_requests"]').value || 'None';
+
+            // Populate reservation receipt
+            const orderNo = `R-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('reservation-order-no').textContent = orderNo;
+            document.getElementById('reservation-date').textContent = new Date().toLocaleString();
+            document.getElementById('reservation-name').textContent = name;
+            document.getElementById('reservation-email').textContent = email;
+            document.getElementById('reservation-datetime').textContent = `${date} ${time}`;
+            document.getElementById('reservation-guests').textContent = guests;
+            document.getElementById('reservation-requests').textContent = requests;
+
+            // Show modal
+            document.getElementById('reservation-receipt-modal').classList.add('open');
+
+            form.reset();
+        }
+
+        function handleFeedback(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const name = form.querySelector('input[name="fb_name"]').value;
+            const email = form.querySelector('input[name="fb_email"]').value;
+            const message = form.querySelector('textarea[name="fb_message"]').value;
+            const rating = document.querySelectorAll('.rating-stars i.active').length || 0;
+
+            // Populate feedback receipt
+            document.getElementById('feedback-receipt-id').textContent = `F-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('feedback-date').textContent = new Date().toLocaleString();
+            document.getElementById('feedback-name').textContent = name;
+            document.getElementById('feedback-email').textContent = email;
+            document.getElementById('feedback-rating').textContent = `${rating} / 5`;
+            document.getElementById('feedback-message').textContent = message;
+
+            document.getElementById('feedback-receipt-modal').classList.add('open');
+
+            form.reset();
+            document.querySelectorAll('.rating-stars i').forEach(star => star.classList.remove('active'));
+        }
+
+        // Rating system
+        function setRating(rating) {
+            const stars = document.querySelectorAll('.rating-stars i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="receipt-modal" role="dialog" aria-hidden="true">
+        <div class="receipt" id="receipt" role="document">
+            <div class="head">
+                <div class="brand">
+                    <div class="logo-icon"><i class="fas fa-hamburger"></i></div>
+                    <div>
+                        <h3>All You Can Eat®</h3>
+                        <p class="small">Caleb University, Imota — 09023876781</p>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <p class="small">Order No: <strong id="receipt-order-no">#000000</strong></p>
+                    <p class="small">Date: <strong id="receipt-date"></strong></p>
+                </div>
+            </div>
+
+            <table aria-label="Order details">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th class="qty">Qty</th>
+                        <th class="price">Unit</th>
+                        <th class="total">Total</th>
+                        <th style="width:72px;text-align:center;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="receipt-items">
+                    <!-- items injected here -->
+                </tbody>
+            </table>
+
+            <div class="summary">
+                <div>
+                    <div class="line"><span>Subtotal</span><span id="receipt-subtotal">₦0</span></div>
+                    <div class="line"><span>Tax / Service</span><span id="receipt-tax">₦0</span></div>
+                    <div class="line" style="font-size:1.1rem; margin-top:0.5rem;"><strong>Total</strong><strong id="receipt-total">₦0</strong></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" onclick="closeReceipt()"><i class="fas fa-times"></i> Close</button>
+                <button class="btn btn-primary" onclick="printReceipt()"><i class="fas fa-print"></i> Print Receipt</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

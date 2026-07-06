@@ -1,0 +1,9 @@
+{
+  "featuredBanner": "/uploads/holiday-mall.jpg",
+  "categories": {
+    "clothes": "/uploads/cat-clothes.jpg",
+    "bags": "/uploads/cat-bags.jpg",
+    "accessories": "/uploads/cat-accessories.jpg",
+    "lifestyle": "/uploads/holiday-mall.jpg"
+  }
+}

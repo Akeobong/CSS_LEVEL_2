@@ -3,64 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Table Reservation</title>
+    <title>Make a Reservation - All You Can Eat</title>
+    <link rel="icon" type="image/jpeg" href="./img/restaurant.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="container">
             <div id="branding">
-                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+                <img src="./img/restaurant.jpg" alt="All You Can Eat Logo" class="restaurant-logo">
+                <div>
+                    <h1><span class="highlight">All You Can Eat®</span></h1>
+                    <p class="tagline">Premium Dining Experience</p>
+                </div>
             </div>
             
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="about.html">About</a></li>
                     <li><a href="menu.html">Menu</a></li>
-                    <li><a href="ordering_system.html">Order Here</a></li>
-                    <li class="current"><a href="reservation1.html">Reservations</a></li>
+                    <li><a href="ordering_system.html">Order</a></li>
+                    <li class="current"><a href="reservation1.html">Reserve</a></li>
                     <li><a href="customerfeedback.html">Feedback</a></li>
-                    <li><a href="Map.html">Map</a></li>
+                    <li><a href="Map.html">Location</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-    <h1>Table Reservation</h1>
-    <form id="reservation-form">
-        <label for="name">Name:</label>
-        <input type="text" id="name" required>
-        <br>
-        <label for="date">Date:</label>
-        <input type="date" id="date" required>
-        <br>
-        <label for="time">Time:</label>
-        <input type="time" id="time" required>
-        <br>
-        <label for="guest">Number of Guests:</label>
-        <input type="number" id="guest" required>
-        <br>
-        <button type="submit">Reserve</button>
-    </form>
-    <div id="confirmation" style="display: none;">
-        <h2>Reservation Confirmed</h2>
-        <p id="confirmation-message"></p>
-    </div>
-    
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Reserve Your Table</h1>
+            <p>Book your perfect dining experience with us</p>
+        </div>
+    </section>
+
+    <section id="showcase">
+        <div class="container">
+            <article id="main-col" style="width: 100%; max-width: 600px; margin: 0 auto;">
+                <h2>Table Reservation Form</h2>
+                <form id="reservation-form" class="reservation-form">
+                    <div class="form-group">
+                        <label for="name">Full Name:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time:</label>
+                        <input type="time" id="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guest">Number of Guests:</label>
+                        <input type="number" id="guest" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests (Optional):</label>
+                        <textarea id="message" rows="4" placeholder="Any special dietary needs or requests?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+                </form>
+
+                <div id="confirmation" class="confirmation-message" style="display: none;">
+                    <h2>Reservation Confirmed</h2>
+                    <p id="confirmation-message"></p>
+                    <p style="margin-top: 20px;">Thank you for choosing All You Can Eat®. We look forward to serving you!</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Premium all-you-can-eat restaurant offering exceptional dining experiences.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="ordering_system.html">Order Online</a></li>
+                        <li><a href="reservation1.html">Reservations</a></li>
+                        <li><a href="Map.html">Location</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: akeobongakai15@gmail.com<br>Phone: 09023876781</p>
+                </div>
+            </div>
+            <p class="copyright">All You Can Eat® Restaurants © 2024. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script>
         document.getElementById('reservation-form').addEventListener('submit', function(event) {
             event.preventDefault();
             const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
             const date = document.getElementById('date').value;
             const time = document.getElementById('time').value;
             const guest = document.getElementById('guest').value;
-            document.getElementById('confirmation-message').innerText = `Thank you, ${name}. Your ${guest}-seat Reservation for ${date} at ${time} has been confirmed.`;
+            
+            document.getElementById('confirmation-message').innerText = `Thank you, ${name}! Your reservation for ${guest} guest${guest > 1 ? 's' : ''} on ${date} at ${time} has been confirmed. A confirmation email has been sent to ${email}.`;
             document.getElementById('confirmation').style.display = 'block';
+            document.getElementById('reservation-form').style.display = 'none';
         });
     </script>
 
-<script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
-</script>
+    <script type="text/javascript" src="./javascript_restaurant.js"></script>
 </body>
 </html>

@@ -1,0 +1,222 @@
+*{
+    box-sizing: border-box;
+}
+header {
+    background-color: #0D0D0D;
+    color: white;
+    padding-top: 30px;
+    min-height: 70pt;
+    border-bottom: red 3px solid;
+}
+
+body { 
+    font: 20px/1.5 Arial, Helvetica,sans-serif;
+    padding: 0;
+    margin: 0;
+    background-color: #F2F2F2;
+    color: rgb(10, 10, 10);
+    min-height: 100vh;
+    /* To add a background image, uncomment below and set the correct path */
+    /* background-image: url('subtle-cinematics-KEI-VNDi0_g-unsplash.jpg'); */
+    background-repeat: no-repeat;
+    background-size: cover;
+} 
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    overflow: hidden;
+    display: block;
+    max-width: 1200px;
+
+}
+ul {
+    margin: 0;
+    padding: 0;
+}
+header a{
+    color: #fa0101f8;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    transition: all .5s linear;
+}
+header li{
+    /* float: left; */
+    display: inline-block;
+    padding: 0 20px;
+}
+header #branding{
+    float: left;
+    width: 50%;
+}
+header #branding h1 {
+    margin: 0;
+}
+header nav{
+    float: right;
+    margin-top: 0px;
+    padding: auto;
+}
+header .highlight, header .current a{
+    color: red;
+    font-weight: bold;
+}
+header a:hover{
+    color:white;
+    font-weight: bold;
+}
+header ul{
+    float: right;
+    display: flex;
+    justify-content: right;
+    padding: 5px;
+    width: auto;
+    margin: auto;
+}
+aside#sidebar{
+    float: right;
+    width: 30%;
+    margin-top: 5px;
+    margin-right: 30px;
+}
+aside#indexsidebar{
+    float: right;
+    width: 50%;
+}
+/* footer{
+    padding: 10px;
+    margin-top: 10px;
+    color: rgb(5, 5, 5);
+    text-align: center;
+    nav-down: current;
+} */
+.welcome{
+    /* background-image: url(subtle-cinematics-KEI-VNDi0_g-unsplash.jpg); */
+    width: fit-content;
+}
+nav{
+    display: inline;
+    width: fit-content;
+}
+.choose{
+    background-color: rgba(247, 171, 171, 0.363);
+    align-items: center;
+    /* Video backgrounds should be set in HTML, not CSS */
+    width: fit-content;
+    border-radius: 15px;
+}
+.user{
+    background-color: rgba(247, 171, 171, 0.363);
+    width: fit-content;
+    border-radius: 15px;
+}
+.contact{
+    background-image: url(faded_gallery-OfdOEdGYiuk-unsplash.jpg);
+    border-radius: 30px;
+    color: white;
+    padding-left: 100px;
+    display: grid;
+    justify-content: center;
+}
+@media screen and (max-width: 768px){
+    body {
+        font-size: 14px;
+        width: 100%;
+    }
+}
+.size{
+    width: 50%;
+}
+.footer{
+    text-align: center;
+  font-size: 12px;
+  margin: 20px 0;
+  padding: 10px;
+  color: #000;
+    background: #F2F2F2;
+    border-top: #fa0101f8 3px solid;
+    border-radius: 10px;
+
+}
+.about{
+    display: flex;
+    min-height: 1px;
+    position: relative;
+    width: 100%;
+}
+.side{
+    display: block;
+    min-height: 1px;
+    position: relative;
+    width: 50%;
+}
+/* Video background section */
+.video-section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  padding: 40px;
+  color: white;
+  border-radius: 20px;
+}
+.elementor-video{
+    transition: 3s ease-in;
+}
+
+/* Background video */
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  content: "";
+}
+
+/* Dark overlay to make text readable */
+.video-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6); /* semi-transparent black */
+  z-index: -1;
+}
+
+/* Content box */
+.video-content {
+  max-width: 800px;
+  line-height: 1.6;
+  font-family: Arial, sans-serif;
+  transition: 3s linear;
+}
+
+.video-content h2 {
+  margin-top: 20px;
+  font-size: 1.8rem;
+}
+
+.video-content ul {
+  margin: 10px 0 20px 20px;
+}
+.social-links a {
+    color: black;
+    font-size: 24px;
+    margin-right: 15px;
+    text-decoration: none;
+}
+.social-links a:hover {
+    color: red;
+}
+.social-links i {
+    transition: color 0.3s;
+    width: 50px;
+}

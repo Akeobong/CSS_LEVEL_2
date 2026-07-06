@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akeobong Akai | Frontend Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(to bottom right, #0f172a, #020617);
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text h1 {
+      font-size: 70px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero-text span {
+      color: #3b82f6;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .small-title {
+      color: #3b82f6;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+
+    .profile-card {
+      width: 320px;
+      height: 320px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .profile-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(59,130,246,0.2);
+      border: 1px solid rgba(59,130,246,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3b82f6;
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 40px;
+    }
+
+    .about-grid,
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: start;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card,
+    .experience-card,
+    .edu-card,
+    .objective-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 25px;
+      transition: 0.3s ease;
+    }
+
+    .skill-card:hover,
+    .experience-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(59,130,246,0.5);
+    }
+
+    .skill-card h3 {
+      color: #3b82f6;
+    }
+
+    .experience-section {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .experience-card {
+      margin-bottom: 30px;
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .experience-header h3 {
+      font-size: 28px;
+    }
+
+    .blue-text {
+      color: #3b82f6;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    .objective-card {
+      background: #3b82f6;
+      color: black;
+    }
+
+    .contact-section {
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-section p {
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .contact-box {
+      padding: 16px 30px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .email-box {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .phone-box {
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 50px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .profile-card {
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container hero">
+      <div class="hero-text">
+        <p class="small-title">Frontend Developer</p>
+
+        <h1>Akeobong <span>Akai</span></h1>
+
+        <p>
+          Junior Frontend Developer passionate about building responsive,
+          clean, and user-friendly digital experiences using modern web
+          technologies.
+        </p>
+
+        <div class="buttons">
+          <a href="mailto:akeobongakai15@gmail.com" class="btn btn-primary">
+            Hire Me
+          </a>
+
+          <a href="#experience" class="btn btn-outline">
+            View Experience
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-circle">AA</div>
+
+        <h2>JavaScript Developer</h2>
+
+        <p>
+          Building responsive web interfaces and digital experiences.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container about-grid">
+      <div>
+        <p class="small-title">About Me</p>
+
+        <h2 class="section-title">Professional Profile</h2>
+
+        <p>
+          Ambitious and detail-oriented Junior Frontend Developer with a
+          strong foundation in JavaScript and modern web technologies.
+          Experienced in building responsive web interfaces and currently
+          working in digital media content management using WordPress.
+          Passionate about creating clean, user-friendly web applications
+          and continuously improving technical expertise.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card"><h3>JavaScript</h3></div>
+        <div class="skill-card"><h3>HTML5 & CSS3</h3></div>
+        <div class="skill-card"><h3>Responsive Design</h3></div>
+        <div class="skill-card"><h3>WordPress CMS</h3></div>
+        <div class="skill-card"><h3>Basic SEO</h3></div>
+        <div class="skill-card"><h3>UI Implementation</h3></div>
+        <div class="skill-card"><h3>Debugging</h3></div>
+        <div class="skill-card"><h3>Code Optimization</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="experience-section" id="experience">
+    <div class="container">
+      <p class="small-title">Experience</p>
+
+      <h2 class="section-title">Professional Journey</h2>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>News Media Tech</h3>
+            <p class="blue-text">Current Role</p>
+          </div>
+
+          <p>WordPress Content Management</p>
+        </div>
+
+        <ul>
+          <li>Publish and manage news articles using WordPress editor</li>
+          <li>Format content for readability and SEO performance</li>
+          <li>Upload and optimize multimedia content</li>
+          <li>Maintain layout consistency and quality control</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Frontend Developer Intern</h3>
+            <p class="blue-text">D-Degree Digital Hub</p>
+          </div>
+
+          <p>1 Year Experience</p>
+        </div>
+
+        <ul>
+          <li>Developed responsive web interfaces using JavaScript</li>
+          <li>Improved UI components to enhance user experience</li>
+          <li>Debugged frontend issues and optimized performance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container education-grid">
+      <div class="edu-card">
+        <p class="small-title">Education</p>
+
+        <h2 class="section-title">Academic Background</h2>
+
+        <h3>B.Sc – Second Class Upper Honours</h3>
+        <p>Caleb University</p>
+      </div>
+
+      <div class="objective-card">
+        <p class="small-title">Career Objective</p>
+
+        <h2 class="section-title">Looking for Opportunities</h2>
+
+        <p>
+          To secure a junior or entry-level frontend developer role where I
+          can apply my JavaScript skills, grow technically, and contribute
+          to building high-quality, scalable web applications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <p class="small-title">Contact</p>
+
+      <h2 class="section-title">Let's Build Something Great</h2>
+
+      <p>
+        Available for frontend development opportunities, internships,
+        and collaborative projects.
+      </p>
+
+      <div class="contact-buttons">
+        <a href="mailto:akeobongakai15@gmail.com" class="contact-box email-box">
+          akeobongakai15@gmail.com
+        </a>
+
+        <div class="contact-box phone-box">
+          09055728672
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

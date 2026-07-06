@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DD-CBTECH | Nigeria's Premier CBT & Exam Registration Centre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#DC2626', // Red-600
+                            dark: '#111827', // Gray-900
+                            light: '#F3F4F6', // Gray-100
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DC2626;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b91c1c;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero-pattern {
+            background-color: #ffffff;
+            background-image: radial-gradient(#DC2626 0.5px, transparent 0.5px), radial-gradient(#DC2626 0.5px, #ffffff 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-red rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        DD
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">DD-CBTECH</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-brand-red font-medium transition">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-brand-red font-medium transition">About</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand-red font-medium transition">Services</a>
+                    <a href="#platform" class="text-gray-600 hover:text-brand-red font-medium transition">Platform</a>
+                    <a href="#institutions" class="text-gray-600 hover:text-brand-red font-medium transition">Institutions</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-brand-red text-white font-semibold rounded-full hover:bg-red-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-red focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 shadow-xl">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-red hover:bg-red-50 rounded-md">Home</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-red hover:bg-red-50 rounded-md">About</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-red hover:bg-red-50 rounded-md">Services</a>
+                <a href="#platform" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-red hover:bg-red-50 rounded-md">Platform</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-brand-red font-bold hover:bg-red-50 rounded-md">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 hero-pattern z-0"></div>
+        <!-- Decorative Blobs -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-red-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 left-0 -ml-20 -mt-20 w-96 h-96 bg-gray-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left animate-fade-in-up">
+                    <div class="inline-block px-4 py-1.5 mb-6 bg-red-50 border border-red-100 rounded-full">
+                        <span class="text-brand-red font-semibold text-sm tracking-wide uppercase">JAMB Accredited Centre</span>
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                        Redefining <span class="text-brand-red">Exam Preparation</span> & Digital Testing
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Efficient, secure, and student-focused CBT experience. We are a trusted partner for JAMB, WAEC, NECO, and ABU-DLC registrations and examinations.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#services" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg shadow-lg hover:bg-red-700 transition transform hover:-translate-y-1 text-center">
+                            Explore Services
+                        </a>
+                        <a href="#platform" class="px-8 py-4 bg-white text-gray-800 border border-gray-200 font-bold rounded-lg shadow-sm hover:bg-gray-50 transition transform hover:-translate-y-1 text-center flex items-center justify-center gap-2">
+                            <i class="fas fa-play-circle text-brand-red"></i> View Platform
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 flex items-center justify-center lg:justify-start gap-6 text-gray-500 text-sm font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i> Trusted by 500+ Students
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i> 98% Success Rate
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative lg:h-auto flex justify-center">
+                    <!-- Abstract Illustration Composition -->
+                    <div class="relative w-full max-w-lg">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-red-600 to-red-400 rounded-2xl transform rotate-3 opacity-20"></div>
+                        <img src="https://img.freepik.com/free-vector/online-learning-isometric-concept_1284-17947.jpg?w=800" alt="Students Learning" class="relative rounded-2xl shadow-2xl w-full object-cover animate-float border-4 border-white">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-award text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-semibold uppercase">Accredited By</p>
+                                <p class="text-sm font-bold text-gray-900">JAMB & WAEC</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1 relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-red-50 rounded-full z-0"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-gray-50 rounded-full z-0"></div>
+                    <img src="https://img.freepik.com/free-photo/young-african-american-woman-studying-laptop-library_23-2148855527.jpg?w=800" alt="About DD-CBTECH" class="relative z-10 rounded-2xl shadow-lg w-full object-cover h-[400px]">
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-brand-red font-bold tracking-wide uppercase text-sm mb-2">Who We Are</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Welcome to DD-CBTECH</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        At DD-CBTECH, we are redefining exam preparation and digital testing through technology, innovation, and accessibility. As a fully accredited JAMB Registration and Examination Centre, we provide an efficient, secure, and student-focused CBT experience.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        We are a trusted partner for WAEC, NECO, ABU-DLC, and other major examination bodies, ensuring that every candidate has the tools they need to succeed.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-brand-red shrink-0">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Modern Tech</h4>
+                                <p class="text-sm text-gray-500">250+ CBT-ready computers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-brand-red shrink-0">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Secure Testing</h4>
+                                <p class="text-sm text-gray-500">CCTV & Biometric verification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-red font-bold tracking-wide uppercase text-sm mb-2">Our Services</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Comprehensive Exam Solutions</h3>
+                <p class="text-gray-600">Whether you're preparing for JAMB, WAEC, NECO, or university entrance exams, we offer a seamless ecosystem combining registration, practice, and mock exam support.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Exam Registration</h4>
+                    <p class="text-gray-600 mb-4">Online and Onsite Registration for JAMB, WAEC, NECO, and ABU-DLC programs with expert guidance.</p>
+                    <a href="#contact" class="text-brand-red font-semibold text-sm hover:underline">Register Now &rarr;</a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-laptop-medical"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Daily Simulations</h4>
+                    <p class="text-gray-600 mb-4">Access to CBTechie – our intelligent CBT practice software for daily exam simulations.</p>
+                    <a href="#platform" class="text-brand-red font-semibold text-sm hover:underline">Start Practicing &rarr;</a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Exam Preparations</h4>
+                    <p class="text-gray-600 mb-4">Twice-weekly full CBT mock examinations to boost confidence and readiness.</p>
+                    <a href="#contact" class="text-brand-red font-semibold text-sm hover:underline">View Schedule &rarr;</a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Instant Results</h4>
+                    <p class="text-gray-600 mb-4">Real-time feedback, detailed analytics, and result tracking to monitor your progress.</p>
+                    <a href="#" class="text-brand-red font-semibold text-sm hover:underline">Check Result &rarr;</a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">AcadaLoan Assistance</h4>
+                    <p class="text-gray-600 mb-4">Free help for tertiary institution aspirants to apply for student loans.</p>
+                    <a href="#contact" class="text-brand-red font-semibold text-sm hover:underline">Learn More &rarr;</a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-red-50 rounded-xl flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3">Institutional Partners</h4>
+                    <p class="text-gray-600 mb-4">Rent our CBT halls, use our software, and get technical support for your school.</p>
+                    <a href="#institutions" class="text-brand-red font-semibold text-sm hover:underline">Partner With Us &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Features (CBTechie) -->
+    <section id="platform" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-20">
+             <div class="absolute top-10 left-10 w-64 h-64 bg-red-600 rounded-full filter blur-[100px]"></div>
+             <div class="absolute bottom-10 right-10 w-80 h-80 bg-blue-600 rounded-full filter blur-[100px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <h2 class="text-red-400 font-bold tracking-wide uppercase text-sm mb-2">The Smart Platform</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4">Powered by CBTechie</h3>
+                    <p class="text-gray-400">Experience the future of learning with our AI-driven practice platform.</p>
+                </div>
+                <a href="#" class="hidden md:inline-block px-6 py-3 border border-red-500 text-red-400 rounded-lg hover:bg-red-500 hover:text-white transition font-semibold mt-4 md:mt-0">Try Demo</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-red-500 transition group">
+                    <i class="fas fa-brain text-3xl text-red-500 mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h4 class="text-lg font-bold mb-2">Artificial Intelligence</h4>
+                    <p class="text-gray-400 text-sm">AI-powered analytics track performance and suggest improvement areas.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-red-500 transition group">
+                    <i class="fas fa-book-open text-3xl text-red-500 mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h4 class="text-lg font-bold mb-2">Resourceful Learning</h4>
+                    <p class="text-gray-400 text-sm">Access thousands of past questions across multiple exam types.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-red-500 transition group">
+                    <i class="fas fa-desktop text-3xl text-red-500 mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h4 class="text-lg font-bold mb-2">Real Exam Simulation</h4>
+                    <p class="text-gray-400 text-sm">User interface simulates real JAMB/WAEC CBT platforms exactly.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-red-500 transition group">
+                    <i class="fas fa-sliders-h text-3xl text-red-500 mb-4 group-hover:scale-110 transition-transform block"></i>
+                    <h4 class="text-lg font-bold mb-2">Custom Test Creation</h4>
+                    <p class="text-gray-400 text-sm">Filter by topics, timing, and difficulty for personalized study.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Institutions Section -->
+    <section id="institutions" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-red-50 rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">For Institutional Partners</h3>
+                    <p class="text-gray-700 mb-6 text-lg">Schools and organizations can rent our CBT halls, use our software, and get dedicated technical support.</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-brand-red text-xl"></i>
+                            <span class="text-gray-800 font-medium">Secure testing infrastructure with CCTV</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-brand-red text-xl"></i>
+                            <span class="text-gray-800 font-medium">Over 250 CBT-ready computers</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-brand-red text-xl"></i>
+                            <span class="text-gray-800 font-medium">Onsite technical support & invigilators</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-brand-red text-xl"></i>
+                            <span class="text-gray-800 font-medium">Instant result generation & ranking</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="px-8 py-3 bg-brand-dark text-white font-bold rounded-lg hover:bg-gray-800 transition shadow-lg">
+                        Become a Partner
+                    </button>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://img.freepik.com/free-photo/top-view-young-people-sitting-around-table-working-laptops_23-2148866551.jpg?w=800" alt="Institutional Partners" class="rounded-2xl shadow-xl rotate-2 hover:rotate-0 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-red font-bold tracking-wide uppercase text-sm mb-2">Testimonials</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">What Our Users Say</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative">
+                    <i class="fas fa-quote-right absolute top-8 right-8 text-gray-100 text-4xl"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Ibrahim M.</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">JAMB Candidate</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"CBTechie helped me score 320 in JAMB. Practicing daily really boosted my confidence. The interface felt exactly like the real exam!"</p>
+                    <div class="mt-4 text-yellow-400 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative">
+                    <i class="fas fa-quote-right absolute top-8 right-8 text-gray-100 text-4xl"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Mrs. Adebayo</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">Principal, Elite College</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"We use DD-CBTECH facilities for all our internal mock exams. Reliable, fast, and professional. Highly recommended for schools."</p>
+                    <div class="mt-4 text-yellow-400 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm relative">
+                    <i class="fas fa-quote-right absolute top-8 right-8 text-gray-100 text-4xl"></i>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">James O.</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wide">EdTech Consultant</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"As a partner school, CBTechie has become a game-changer in how we assess students. The analytics are top-notch."</p>
+                    <div class="mt-4 text-yellow-400 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-brand-red font-bold tracking-wide uppercase text-sm mb-2">Contact Us</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Get in Touch</h3>
+                    <p class="text-gray-600 mb-8">Have questions about registration or our services? Reach out to us via any of the channels below.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center text-brand-red text-xl shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Location</h4>
+                                <p class="text-gray-600">16B Dideolu Estate, Ogba, Lagos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center text-brand-red text-xl shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Phone</h4>
+                                <p class="text-gray-600">+234 703 580 2057</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center text-brand-red text-xl shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Email</h4>
+                                <p class="text-gray-600">info@d-degreedigital.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center text-green-600 text-xl shrink-0">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">WhatsApp</h4>
+                                <a href="#" class="text-brand-red hover:underline">Click to Chat</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="font-bold text-gray-900 mb-4">Follow Us</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-red hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-red hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-brand-red hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition">
+                                <option>General Inquiry</option>
+                                <option>JAMB Registration</option>
+                                <option>Institutional Partnership</option>
+                                <option>Technical Support</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-brand-red text-white font-bold rounded-lg hover:bg-red-700 transition shadow-lg">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-red rounded flex items-center justify-center text-white font-bold text-sm">DD</div>
+                <span class="font-bold text-lg">DD-CBTECH</span>
+            </div>
+            <div class="text-gray-400 text-sm text-center md:text-right">
+                <p>&copy; 2025 DD-CBTECH. All rights reserved.</p>
+                <p class="mt-1">Designed for Exam Success.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>

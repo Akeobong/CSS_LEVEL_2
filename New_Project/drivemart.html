@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveMart - Africa's Most Trusted Car Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F172A',
+                        accent: '#3B82F6',
+                        secondary: '#10B981',
+                        surface: '#F8FAFC',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .car-card:hover .car-overlay {
+            opacity: 1;
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(59, 130, 246, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        D
+                    </div>
+                    <span class="text-2xl font-bold text-slate-900">Drive<span class="text-blue-600">Mart</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#buy" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Buy Car</a>
+                    <a href="#sell" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Sell Car</a>
+                    <a href="#finance" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Finance</a>
+                    <a href="#inspect" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">Inspect</a>
+                    <a href="#dealers" class="text-slate-600 hover:text-blue-600 font-medium transition-colors">For Dealers</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="hidden md:block text-slate-600 hover:text-slate-900 font-medium">Sign In</button>
+                    <button class="bg-slate-900 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-slate-800 transition-all transform hover:scale-105 shadow-lg">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-pattern">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-emerald-50/50"></div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-32 left-10 w-20 h-20 bg-blue-400/20 rounded-full blur-xl animate-float"></div>
+        <div class="absolute bottom-32 right-10 w-32 h-32 bg-emerald-400/20 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-slide-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full text-blue-700 font-semibold text-sm border border-blue-100">
+                        <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+                        Now Available in Nigeria, Kenya & Ghana
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-slate-900">
+                        Find Your Perfect <br>
+                        <span class="text-gradient">Drive Today</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-600 max-w-lg leading-relaxed">
+                        Africa's most trusted marketplace for buying and selling vehicles. Verified listings, secure payments, and financing options tailored for you.
+                    </p>
+
+                    <!-- Search Widget -->
+                    <div class="bg-white p-2 rounded-2xl shadow-2xl border border-slate-100 max-w-2xl">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                            <div class="relative">
+                                <select class="w-full p-4 bg-slate-50 rounded-xl border-0 text-slate-700 font-medium focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer">
+                                    <option>Any Make</option>
+                                    <option>Toyota</option>
+                                    <option>Honda</option>
+                                    <option>Mercedes</option>
+                                    <option>BMW</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none"></i>
+                            </div>
+                            <div class="relative">
+                                <select class="w-full p-4 bg-slate-50 rounded-xl border-0 text-slate-700 font-medium focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer">
+                                    <option>Any Model</option>
+                                    <option>Camry</option>
+                                    <option>Corolla</option>
+                                    <option>Accord</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none"></i>
+                            </div>
+                            <div class="relative">
+                                <select class="w-full p-4 bg-slate-50 rounded-xl border-0 text-slate-700 font-medium focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer">
+                                    <option>Max Price</option>
+                                    <option>₦1M - ₦3M</option>
+                                    <option>₦3M - ₦5M</option>
+                                    <option>₦5M+</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none"></i>
+                            </div>
+                            <button class="bg-blue-600 text-white p-4 rounded-xl font-bold hover:bg-blue-700 transition-all flex items-center justify-center gap-2 group">
+                                <i data-lucide="search" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                                Search
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 text-sm text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i>
+                            <span>Verified Sellers</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="lock" class="w-5 h-5 text-emerald-500"></i>
+                            <span>Secure Payments</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="headphones" class="w-5 h-5 text-emerald-500"></i>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative lg:h-[600px] flex items-center justify-center">
+                    <div class="relative w-full max-w-lg">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-emerald-500 rounded-3xl blur-2xl opacity-20 transform rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&auto=format&fit=crop&q=80" 
+                             alt="Luxury Car" 
+                             class="relative rounded-3xl shadow-2xl w-full object-cover h-[400px] lg:h-[500px] transform hover:scale-[1.02] transition-transform duration-500">
+                        
+                        <!-- Floating Stats Card -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 animate-float">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-6 h-6 text-emerald-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-slate-900">10,000+</p>
+                                    <p class="text-sm text-slate-500">Active Listings</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trust Badge -->
+                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 animate-float" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-2">
+                                <div class="flex -space-x-2">
+                                    <img src="https://i.pravatar.cc/100?img=1" class="w-8 h-8 rounded-full border-2 border-white">
+                                    <img src="https://i.pravatar.cc/100?img=2" class="w-8 h-8 rounded-full border-2 border-white">
+                                    <img src="https://i.pravatar.cc/100?img=3" class="w-8 h-8 rounded-full border-2 border-white">
+                                </div>
+                                <div class="text-sm">
+                                    <p class="font-bold text-slate-900">500+</p>
+                                    <p class="text-slate-500">Happy Buyers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-blue-400">₦2.5B+</p>
+                    <p class="text-slate-400">Vehicles Sold</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-emerald-400">98%</p>
+                    <p class="text-slate-400">Satisfaction Rate</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-purple-400">15k+</p>
+                    <p class="text-slate-400">Verified Dealers</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-4xl font-bold text-orange-400">24hrs</p>
+                    <p class="text-slate-400">Avg. Sale Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section id="buy" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Featured Listings</h2>
+                    <p class="text-slate-600 text-lg">Hand-picked premium vehicles with verified inspection reports</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all">
+                    View All Cars <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="carGrid">
+                <!-- Car Card 1 -->
+                <div class="car-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&auto=format&fit=crop&q=80" 
+                             alt="BMW X5" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Verified
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-slate-900 px-3 py-1 rounded-full text-sm font-bold">
+                            Featured
+                        </div>
+                        <div class="car-overlay absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <button class="w-full bg-white text-slate-900 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">BMW X5 M Sport</h3>
+                            <span class="text-blue-600 font-bold text-lg">₦45M</span>
+                        </div>
+                        <p class="text-slate-500 mb-4">2023 • 15,000 km • Lagos</p>
+                        <div class="flex gap-4 text-sm text-slate-600 mb-4">
+                            <span class="flex items-center gap-1"><i data-lucide="fuel" class="w-4 h-4"></i> Petrol</span>
+                            <span class="flex items-center gap-1"><i data-lucide="settings" class="w-4 h-4"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4"></i> 1 Owner</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <img src="https://i.pravatar.cc/150?img=11" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-slate-700">Elite Motors</span>
+                            </div>
+                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 2 -->
+                <div class="car-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&auto=format&fit=crop&q=80" 
+                             alt="Toyota Camry" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Verified
+                        </div>
+                        <div class="car-overlay absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <button class="w-full bg-white text-slate-900 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Toyota Camry XLE</h3>
+                            <span class="text-blue-600 font-bold text-lg">₦18.5M</span>
+                        </div>
+                        <p class="text-slate-500 mb-4">2022 • 8,000 km • Abuja</p>
+                        <div class="flex gap-4 text-sm text-slate-600 mb-4">
+                            <span class="flex items-center gap-1"><i data-lucide="fuel" class="w-4 h-4"></i> Hybrid</span>
+                            <span class="flex items-center gap-1"><i data-lucide="settings" class="w-4 h-4"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4"></i> 1 Owner</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <img src="https://i.pravatar.cc/150?img=12" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-slate-700">Private Seller</span>
+                            </div>
+                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 -->
+                <div class="car-card group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&auto=format&fit=crop&q=80" 
+                             alt="Mercedes GLE" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-emerald-500 text-white px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i> Verified
+                        </div>
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            New Arrival
+                        </div>
+                        <div class="car-overlay absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-6">
+                            <button class="w-full bg-white text-slate-900 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-slate-900">Mercedes-Benz GLE</h3>
+                            <span class="text-blue-600 font-bold text-lg">₦62M</span>
+                        </div>
+                        <p class="text-slate-500 mb-4">2023 • 5,000 km • Port Harcourt</p>
+                        <div class="flex gap-4 text-sm text-slate-600 mb-4">
+                            <span class="flex items-center gap-1"><i data-lucide="fuel" class="w-4 h-4"></i> Diesel</span>
+                            <span class="flex items-center gap-1"><i data-lucide="settings" class="w-4 h-4"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4"></i> Dealer</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <img src="https://i.pravatar.cc/150?img=13" class="w-8 h-8 rounded-full">
+                                <span class="text-sm font-medium text-slate-700">Luxury Autos</span>
+                            </div>
+                            <button class="text-slate-400 hover:text-red-500 transition-colors">
+                                <i data-lucide="heart" class="w-6 h-6"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center md:hidden">
+                <button class="bg-slate-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-slate-800 transition-all">
+                    View All Cars
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">How DriveMart Works</h2>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Buy or sell your vehicle in four simple steps with our secure, transparent process</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="relative">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
+                        <i data-lucide="search" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">1. Search</h3>
+                    <p class="text-slate-600">Browse thousands of verified listings with detailed specs and inspection reports</p>
+                    <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gradient-to-r from-blue-500 to-transparent"></div>
+                </div>
+
+                <div class="relative">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">2. Connect</h3>
+                    <p class="text-slate-600">Chat securely with sellers, schedule viewings, and negotiate with confidence</p>
+                    <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gradient-to-r from-blue-500 to-transparent"></div>
+                </div>
+
+                <div class="relative">
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
+                        <i data-lucide="clipboard-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">3. Inspect</h3>
+                    <p class="text-slate-600">Book a professional inspection or review our comprehensive 200-point report</p>
+                    <div class="hidden md:block absolute top-8 left-full w-full h-0.5 bg-gradient-to-r from-blue-500 to-transparent"></div>
+                </div>
+
+                <div>
+                    <div class="feature-icon w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/30">
+                        <i data-lucide="credit-card" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">4. Purchase</h3>
+                    <p class="text-slate-600">Secure payment processing with buyer protection and financing options available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">More Than Just a Marketplace</h2>
+                    <p class="text-slate-600 text-lg mb-8">DriveMart provides end-to-end automotive services to make your car ownership journey seamless.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                            <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <i data-lucide="calculator" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Auto Financing</h3>
+                                <p class="text-slate-600">Get pre-approved for loans with competitive rates from our partner banks</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                            <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                                <i data-lucide="shield" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Vehicle Inspection</h3>
+                                <p class="text-slate-600">Professional 200-point inspection by certified mechanics</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                            <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                                <i data-lucide="file-text" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Documentation</h3>
+                                <p class="text-slate-600">Hassle-free ownership transfer and registration assistance</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
+                            <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                                <i data-lucide="truck" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 mb-1">Nationwide Delivery</h3>
+                                <p class="text-slate-600">Door-to-door vehicle delivery anywhere in the country</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-3xl blur-2xl opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&auto=format&fit=crop&q=80" 
+                         alt="Business Professional" 
+                         class="relative rounded-3xl shadow-2xl w-full object-cover h-[600px]">
+                    
+                    <!-- Interactive Calculator Widget -->
+                    <div class="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur p-6 rounded-2xl shadow-xl border border-white/50">
+                        <h4 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-5 h-5 text-blue-600"></i>
+                            Loan Calculator
+                        </h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500 uppercase">Vehicle Price</label>
+                                <input type="range" class="w-full mt-1 accent-blue-600" min="1000000" max="50000000" value="15000000" id="priceRange">
+                                <div class="flex justify-between text-sm font-medium">
+                                    <span>₦1M</span>
+                                    <span class="text-blue-600" id="priceValue">₦15M</span>
+                                    <span>₦50M</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                                <span class="text-slate-600">Est. Monthly Payment</span>
+                                <span class="text-2xl font-bold text-slate-900" id="monthlyPayment">₦285,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Dealers Section -->
+    <section id="dealers" class="py-24 bg-slate-900 text-white overflow-hidden relative">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%234f46e5%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-full text-blue-300 font-semibold text-sm mb-6 border border-blue-500/30">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                        For Dealerships
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-bold mb-6 leading-tight">Scale Your Business with DriveMart Pro</h2>
+                    <p class="text-slate-300 text-lg mb-8">Join 500+ certified dealerships using our platform to reach serious buyers, manage inventory, and close deals faster.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-slate-200">Unlimited inventory listings with premium placement</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-slate-200">Advanced analytics and lead management dashboard</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-slate-200">Verified dealer badge for increased trust</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <span class="text-slate-200">API access for inventory synchronization</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-blue-600 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg shadow-blue-600/30">
+                            Become a Dealer Partner
+                        </button>
+                        <button class="border border-slate-600 text-white px-8 py-4 rounded-full font-bold hover:bg-slate-800 transition-all">
+                            View Pricing
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-8">
+                            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                <i data-lucide="trending-up" class="w-8 h-8 text-emerald-400 mb-3"></i>
+                                <p class="text-3xl font-bold text-white mb-1">+150%</p>
+                                <p class="text-slate-400 text-sm">Increase in qualified leads</p>
+                            </div>
+                            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                <i data-lucide="clock" class="w-8 h-8 text-blue-400 mb-3"></i>
+                                <p class="text-3xl font-bold text-white mb-1">3x</p>
+                                <p class="text-slate-400 text-sm">Faster inventory turnover</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                <i data-lucide="users" class="w-8 h-8 text-purple-400 mb-3"></i>
+                                <p class="text-3xl font-bold text-white mb-1">50k+</p>
+                                <p class="text-slate-400 text-sm">Monthly active buyers</p>
+                            </div>
+                            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700">
+                                <i data-lucide="shield-check" class="w-8 h-8 text-orange-400 mb-3"></i>
+                                <p class="text-3xl font-bold text-white mb-1">100%</p>
+                                <p class="text-slate-400 text-sm">Secure transactions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Trusted by Thousands</h2>
+                <p class="text-slate-600 text-lg">See what our community has to say about their DriveMart experience</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed">"Sold my Toyota Camry within 3 days! The inspection report gave buyers confidence, and the secure payment system made the transaction seamless."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=32" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-bold text-slate-900">Chioma Adeyemi</p>
+                            <p class="text-sm text-slate-500">Lagos, Nigeria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed">"As a dealer, DriveMart Pro has transformed our business. The analytics dashboard helps us understand market trends and price competitively."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=53" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-bold text-slate-900">James Mwangi</p>
+                            <p class="text-sm text-slate-500">Nairobi, Kenya</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-xl transition-shadow">
+                    <div class="flex gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-700 mb-6 leading-relaxed">"The financing integration is a game-changer. Got pre-approved instantly and drove home my new Benz the same day. Incredible service!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/150?img=12" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-bold text-slate-900">Kwame Asante</p>
+                            <p class="text-sm text-slate-500">Accra, Ghana</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-br from-blue-600 to-emerald-600 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.1%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">Ready to Find Your Perfect Car?</h2>
+            <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Join Africa's fastest-growing automotive community. Whether you're buying, selling, or financing, we've got you covered.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-blue-600 px-10 py-4 rounded-full font-bold hover:bg-blue-50 transition-all transform hover:scale-105 shadow-xl">
+                    Browse Listings
+                </button>
+                <button class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
+                    Sell Your Car
+                </button>
+            </div>
+
+            <p class="mt-8 text-blue-200 text-sm">No hidden fees. Secure transactions. Trusted by 50,000+ users.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-emerald-500 rounded-xl flex items-center justify-center text-white font-bold text-xl">
+                            D
+                        </div>
+                        <span class="text-2xl font-bold text-white">Drive<span class="text-blue-400">Mart</span></span>
+                    </div>
+                    <p class="text-slate-400 mb-6 max-w-sm">Africa's most trusted digital marketplace for vehicles. Connecting buyers and sellers with transparency, security, and convenience.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Buy</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">Search Cars</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Verified Dealers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Financing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Car Insurance</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Sell</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">Sell Your Car</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dealer Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Inspection</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Seller Tips</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">© 2026 DriveMart. All rights reserved. NDPR Compliant.</p>
+                <div class="flex gap-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="bg-blue-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:bg-blue-700 transition-all transform hover:scale-110 group">
+            <i data-lucide="message-circle" class="w-6 h-6 group-hover:rotate-12 transition-transform"></i>
+        </button>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Loan Calculator Logic
+        const priceRange = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+        const monthlyPayment = document.getElementById('monthlyPayment');
+
+        function formatCurrency(value) {
+            return '₦' + (value / 1000000).toFixed(0) + 'M';
+        }
+
+        function calculateMonthly(price) {
+            // Simple calculation: 20% down, 5 years, 15% interest
+            const principal = price * 0.8;
+            const rate = 0.15 / 12;
+            const months = 60;
+            const payment = (principal * rate * Math.pow(1 + rate, months)) / (Math.pow(1 + rate, months) - 1);
+            return '₦' + Math.round(payment).toLocaleString();
+        }
+
+        priceRange.addEventListener('input', (e) => {
+            const value = e.target.value;
+            priceValue.textContent = formatCurrency(value);
+            monthlyPayment.textContent = calculateMonthly(value);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.car-card, .feature-icon').forEach((el) => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

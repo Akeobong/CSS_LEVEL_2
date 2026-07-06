@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Banner Settings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a href="index.html">← Home</a></header>
+  <main>
+    <h2>Banner & Category Images (Admin)</h2>
+    <p>Use this page to update the featured banner and category wallpapers. Files uploaded here will be placed in the server <code>/uploads</code> folder.</p>
+
+    <form id="settingsForm" enctype="multipart/form-data">
+      <label>Featured banner URL (or upload below)
+        <input name="featuredBanner" placeholder="https://...">
+      </label>
+      <label>Upload featured banner file
+        <input type="file" name="featured" accept="image/*">
+      </label>
+
+      <h3>Category images</h3>
+      <label>Clothes URL
+        <input name="cat_clothes_url" placeholder="https://...">
+      </label>
+      <label>Upload clothes image
+        <input type="file" name="cat_clothes" accept="image/*">
+      </label>
+
+      <label>Bags URL
+        <input name="cat_bags_url" placeholder="https://...">
+      </label>
+      <label>Upload bags image
+        <input type="file" name="cat_bags" accept="image/*">
+      </label>
+
+      <label>Accessories URL
+        <input name="cat_accessories_url" placeholder="https://...">
+      </label>
+      <label>Upload accessories image
+        <input type="file" name="cat_accessories" accept="image/*">
+      </label>
+
+      <label>Lifestyle URL
+        <input name="cat_lifestyle_url" placeholder="https://...">
+      </label>
+      <label>Upload lifestyle image
+        <input type="file" name="cat_lifestyle" accept="image/*">
+      </label>
+
+      <div style="margin-top:12px">
+        <button type="submit">Save settings</button>
+      </div>
+    </form>
+
+    <div id="previewArea" style="margin-top:18px"></div>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

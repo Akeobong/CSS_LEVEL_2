@@ -2,61 +2,170 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Students</title>
-    <link rel="stylesheet" href="DD-CBTECH.css">
+        <link rel="stylesheet" href="DD-CBTECH.css">
+        <style>
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1000;
+            }
+            body {
+                padding-top: 120px; /* Adjust based on header height */
+            }
+        </style>
+    <link rel="icon" href="Screenshot (912).png" type="image/logo">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
     <header>
             <div class="container">
                 <div id="branding">
                     
-                    <h1><span class="highlight">Students</span> Page</h1>
+                    <h1><img src="Screenshot (912).png" alt="logo"><span class="highlight">Students</span><span style="margin-left:12px;">Page</span></h1>
                 </div>
                 
-                <nav>
+                <nav class="nav">
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <!-- <li class="current"><a href="students.html">Students</a></li> -->
+                        <li><a href="index.html">About</a></li>
+                        <li class="current"><a href="students.html">Students</a></li>
                         <li><a href="Institutions.html">Institutions</a></li>
-                        <li><a href="why_us.html">Why Choose DD-CBTECH?</a></li>
+                        <li><a href="landing.html">Back to Home</a></li>
+                        <!-- <li><a href="why_us.html">Why Choose DD-CBTECH?</a></li>
                         <li><a href="what_our_users_say.html">What Our Users Say</a></li>
-                        <li><a href="contact.html">Visit or Partner with Us Today!</a></li>
+                        <li><a href="contact.html">Visit or Partner with Us Today!</a></li> -->
                     </ul>
                 </nav>
             </div>
         </header>
 
         <section>
-            <h2>For Students</h2>
-        <h3><strong>Your Journey to Exam Success Starts Here</strong></h3>
-        <p>Whether you're preparing for JAMB, WAEC, NECO, or university entrance exams, DD-CBTECH offers a seamless exam preparation ecosystem combining registration, practice, and mock exam support.
+            <div class="welcome content-box">
+                <h2>For Students</h2>
+                <h3><strong>Your Journey to Exam Success Starts Here</strong></h3>
+            </div>
+        <p class="size">Whether you're preparing for JAMB, WAEC, NECO, or university entrance exams, DD-CBTECH offers a seamless exam preparation ecosystem combining registration, practice, and mock exam support.
 We support students with the following services:
-<ul>
-    <li>✅ Online and Onsite Registration for JAMB, WAEC, NECO, and ABU DLC programs</li>
-    <li>✅ Access to CBTechie – our intelligent CBT practice software for daily exam simulations</li>
-    <li>✅ Twice-weekly full CBT mock examinations</li>
-    <li>✅ Real-time feedback, analytics, and result tracking</li>
-    <li>✅ Free AcadaLoan application assistance for tertiary institution aspirants</li>
-    <li>✅ Fully mobile-responsive: accessible via smartphone, tablet, or PC</li>
-</ul>
-</p>
+        </p>
+<h2 style="font-size:2rem; font-weight:900; color:black; margin-bottom:24px; text-align:center;">Student Services</h2>
+<section class="features">
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>Registration</h3>
+            <p>Online and Onsite Registration for JAMB, WAEC, NECO, and ABU DLC programs</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>Daily Exam Simulations</h3>
+            <p>Access to CBTechie – our intelligent CBT practice software for daily exam simulations</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>Exam Preparations</h3>
+            <p>Twice-weekly full CBT mock examinations</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>Instant Results</h3>
+            <p>Real-time feedback, analytics, and result tracking</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>AcadaLoan Assistance</h3>
+            <p>Free AcadaLoan application assistance for tertiary institution aspirants</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✅</div>
+            <h3>Mobile Responsive</h3>
+            <p>Fully mobile-responsive: accessible via smartphone, tablet, or PC</p>
+        </div>
+        </section>
 <aside id="indexsidebar">
                 <div class="light">
-                    <img src="jamb cbt.jpg" alt="" width="500" height="500"> 
+                                <!-- <video class="elementor-video" src="Timetowork.mp4" width="650px" height="500px" autoplay="" loop="" muted="muted" playsinline="" controlslist="nodownload"></video> -->
+
                 </div>
                 </aside>
         </section><br><br>
-<h3><strong>💻 Powered by CBTechie – The Smart CBT Practice Platform</strong></h3>
-<p>CBTechie is our proprietary CBT software designed to mirror real exam conditions. Inspired by advanced CBT Creator software, CBTechie enables students to practice smarter, track progress, and personalize their learning journey.
-    <ul>
-        <li>🧠 AI-powered analytics: track performance and suggest improvement areas</li>
-        <li>📝 Access thousands of past questions across multiple exam types</li>
-        <li>👥 Group Exam Mode for classroom-style testing</li>
-        <li>👤 Self-Test Mode for personalized and private study</li>
-        <li>📊 Custom test creation: filter by topics, timing, and difficulty</li>
-        <li>🖥️ User interface simulates real JAMB/WAEC CBT platforms</li>
-    </ul>
-</p>
+<div class="welcome content-box">
+    <h3><strong>💻 Powered by CBTechie – The Smart CBT Practice Platform</strong></h3>
+</div>
+<!-- <div class="content-box" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+    <div style="flex: 1 1 350px; min-width: 280px;">
+        <p>CBTechie is our proprietary CBT software designed to mirror real exam conditions. Inspired by advanced CBT Creator software, CBTechie enables students to practice smarter, track progress, and personalize their learning journey.</p>
+        <div style="flex: 1 1 350px; min-width: 280px; display: flex; align-items: center; justify-content: center;">
+        <video class="elementor-video " style="border-radius: 50px;" src="Timetowork.mp4" width="320" height="220" autoplay loop muted playsinline controlslist="nodownload"></video>
+    </div>
+    </div>
+</div> -->
+            <section class="features">
+        <div class="feature-card">
+            <div class="icon">🧠</div>
+            <h3>Artificial Intelligence</h3>
+            <p>AI-powered analytics: track performance and suggest improvement areas</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📝</div>
+            <h3>Resourceful Learning</h3>
+            <p>Access thousands of past questions across multiple exam types</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">👥</div>
+            <h3>Real Exam Simulation</h3>
+            <p>Group Exam Mode for classroom-style testing</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">👤</div>
+            <h3>Self-Test Mode</h3>
+            <p>Self-Test Mode for personalized and private study</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Custon Test Creation</h3>
+            <p>Custom test creation: filter by topics, timing, and difficulty</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🖥️</div>
+            <h3>JAMB/WAEC Simulations</h3>
+            <p>User interface simulates real JAMB/WAEC CBT platforms</p>
+        </div>
+            </section>
+    
+ <footer class="footer" style="background:#181818; border-top:3px solid #fa0101f8; border-radius:0 0 10px 10px; box-shadow:0 -2px 8px rgba(0,0,0,0.12); padding:40px 0; margin-top:48px; color:#f4f6fa;">
+  <div style="max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:flex-start; gap:32px;">
+    <!-- Contact Info (now aligned left) -->
+    <div style="flex:1 1 320px; min-width:260px; text-align:left;">
+      <h2 style="color:#fa0101f8; font-size:1.3rem; margin-bottom:16px;">Contact Us</h2>
+      <ul style="list-style:none; padding:0; font-size:1.08rem; line-height:2;">
+        <li><strong>📌 Location:</strong> <span style="color:#f4f6fa;">16B Dideolu Estate, Ogba, Lagos</span></li>
+        <li><strong>📞 Phone:</strong> <a href="tel:+2347035802057" style="color:#fa0101f8; text-decoration:none;">+234 703 580 2057</a></li>
+        <li><strong>💬 WhatsApp:</strong> <a href="https://wa.me/2347035802057" target="_blank" rel="noopener noreferrer" style="color:#fa0101f8; text-decoration:none;">Click to Chat</a></li>
+        <li><strong>📧 Email:</strong> <a href="mailto:info@d-degreedigital.com" style="color:#fa0101f8; text-decoration:none;">info@d-degreedigital.com</a></li>
+      </ul>
+    </div>
+    <!-- Social Links -->
+    <div style="flex:1 1 220px; min-width:180px;">
+      <h2 style="color:#fa0101f8; font-size:1.3rem; margin-bottom:16px;">Connect With Us</h2>
+      <div class="social-links" style="margin-top:8px;">
+        <a href="https://facebook.com/YourPage" target="_blank" class="facebook" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com/YourProfile" target="_blank" class="instagram" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@YourUsername" target="_blank" class="tiktok" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:32px; font-size:1rem; color:#f4f6fa;">
+    DD-CBTECH&reg;, Copyright &copy; 2025
+  </div>
+</footer>
+
 </body>
 </html>

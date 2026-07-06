@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — Kola Dopamu &amp; Co. Chambers</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+  <a class="logo" href="landing.html">Kola Dopamu &amp; Co. Chambers</a>
+        <nav class="nav">
+          <a href="landing.html">Home</a>
+          <a href="#">Help</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="auth-page">
+      <div class="container">
+        <div class="auth-grid">
+          <div class="auth-card">
+            <h1>Create a client account</h1>
+            <p class="muted">Register to access the client portal for case updates and secure documents.</p>
+
+            <form id="signup" novalidate>
+              <div class="form-group">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" required placeholder="Your name" autocomplete="name" />
+                <div class="error" id="name-error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" inputmode="email" required placeholder="you@example.com" autocomplete="email" />
+                <div class="error" id="email-error" aria-live="polite"></div>
+              </div>
+
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
+                <div class="pw-toggle-wrap"><button type="button" class="pw-toggle" id="pw-toggle"><svg class="pw-icon pw-icon-open" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="pw-icon pw-icon-closed" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.58 10.58A3 3 0 0113.42 13.42" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.88 5.46C11.23 5.17 12.59 5 14 5c4.477 0 8.268 2.943 9.542 7-0.617 1.967-1.856 3.59-3.418 4.85M6.42 6.42C5.145 7.913 4.17 9.8 3.542 12c0 0 2.523 4.657 8.458 4.657" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pw-label">Show</span></button></div>
+                <div class="error" id="password-error" aria-live="polite"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="password2">Confirm password</label>
+                <input id="password2" name="password2" type="password" required minlength="6" placeholder="Confirm password" autocomplete="new-password" />
+                <div class="pw-toggle-wrap"><button type="button" class="pw-toggle" id="pw-toggle2"><svg class="pw-icon pw-icon-open" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="pw-icon pw-icon-closed" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.58 10.58A3 3 0 0113.42 13.42" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.88 5.46C11.23 5.17 12.59 5 14 5c4.477 0 8.268 2.943 9.542 7-0.617 1.967-1.856 3.59-3.418 4.85M6.42 6.42C5.145 7.913 4.17 9.8 3.542 12c0 0 2.523 4.657 8.458 4.657" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pw-label">Show</span></button></div>
+                <div class="error" id="password2-error" aria-live="polite"></div>
+              </div>
+
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit"><span class="spinner" id="signup-spinner" style="display:none"></span><span id="signup-btn-text">Create account</span></button>
+                <a class="btn btn-outline" href="sign-in.html">Sign in</a>
+              </div>
+
+              <div id="signup-status" class="status" role="status" aria-live="polite" style="display:none"></div>
+            </form>
+
+            <p class="muted small">Already have an account? <a href="sign-in.html">Sign in</a></p>
+          </div>
+
+          <aside class="auth-aside" aria-hidden="true">
+            <div class="aside-media">
+              <img src="law.jpg" alt="" width="420" height="300" loading="lazy" />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+  <span>© <span id="year"></span> Kola Dopamu &amp; Co. Chambers</span>
+        <nav class="footer-nav"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Sign-up: show-password toggles and simulated submit with inline status
+      (function(){
+        const form = document.getElementById('signup');
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const password2 = document.getElementById('password2');
+        const spinner = document.getElementById('signup-spinner');
+        const btnText = document.getElementById('signup-btn-text');
+        const status = document.getElementById('signup-status');
+        const pwToggle = document.getElementById('pw-toggle');
+        const pwToggle2 = document.getElementById('pw-toggle2');
+
+        const showError = (el, msg) => { const e = document.getElementById(el.id + '-error'); e.textContent = msg || ''; el.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+
+  // initialize toggles
+  if (pwToggle){ pwToggle.setAttribute('aria-pressed','false'); pwToggle.setAttribute('aria-label','Show password'); }
+  if (pwToggle2){ pwToggle2.setAttribute('aria-pressed','false'); pwToggle2.setAttribute('aria-label','Show password'); }
+  pwToggle && pwToggle.addEventListener('click', ()=>{ const is = password.type === 'password'; password.type = is ? 'text' : 'password'; pwToggle.setAttribute('aria-pressed', is ? 'true' : 'false'); pwToggle.setAttribute('aria-label', is ? 'Hide password' : 'Show password'); if (pwToggle.querySelector('.pw-label')) pwToggle.querySelector('.pw-label').textContent = is ? 'Hide' : 'Show'; pwToggle.classList.toggle('is-on', is); });
+  pwToggle2 && pwToggle2.addEventListener('click', ()=>{ const is = password2.type === 'password'; password2.type = is ? 'text' : 'password'; pwToggle2.setAttribute('aria-pressed', is ? 'true' : 'false'); pwToggle2.setAttribute('aria-label', is ? 'Hide password' : 'Show password'); if (pwToggle2.querySelector('.pw-label')) pwToggle2.querySelector('.pw-label').textContent = is ? 'Hide' : 'Show'; pwToggle2.classList.toggle('is-on', is); });
+
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          let ok = true;
+          if (!name.value.trim()) { showError(name, 'Please enter your name'); ok = false } else showError(name, '');
+          if (!email.checkValidity()){ showError(email, 'Please enter a valid email'); ok = false } else showError(email, '');
+          if (!password.checkValidity()){ showError(password, 'Password must be at least 6 characters'); ok = false } else showError(password, '');
+          if (password.value !== password2.value){ showError(password2, 'Passwords do not match'); ok = false } else showError(password2, '');
+
+          if (!ok) return;
+
+          spinner.style.display = 'inline-block'; btnText.textContent = 'Creating...'; status.style.display = 'none';
+
+          try{
+            const payload = { name: name.value, email: email.value, password: password.value };
+            const res = await fetch('/api/auth/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (res.ok){ const json = await res.json().catch(()=>({})); spinner.style.display = 'none'; btnText.textContent = 'Create account'; status.className = 'status success'; status.textContent = json.message || 'Account created (server). Welcome!'; status.style.display = 'block'; if (typeof status.focus === 'function') status.focus(); setTimeout(()=>{ window.location.href = 'landing.html'; }, 1400); return; }
+            throw new Error('server error');
+          } catch(err){
+            setTimeout(()=>{ spinner.style.display = 'none'; btnText.textContent = 'Create account'; status.className = 'status success'; status.textContent = 'Account created (demo). Welcome!'; status.style.display = 'block'; if (typeof status.focus === 'function') status.focus(); setTimeout(()=>{ window.location.href = 'landing.html'; }, 1400); }, 1200);
+          }
+        });
+      })();
+
+      // Reveal-on-scroll
+      (function(){
+        const obs = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if (e.isIntersecting) { e.target.classList.add('reveal'); obs.unobserve(e.target); } }); },{threshold:0.12});
+        document.querySelectorAll('.section').forEach(s=>obs.observe(s));
+      })();
+    </script>
+  </body>
+</html>

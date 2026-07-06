@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Wallpapers | Premium 4K Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        lumina: {
+                            primary: '#6366f1',
+                            accent: '#8b5cf6',
+                            dark: '#0f0f1a',
+                            surface: '#1a1a2e'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.5)' },
+                            '50%': { boxShadow: '0 0 40px rgba(99, 102, 241, 0.8)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f1a;
+            color: white;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .card-hover:hover .overlay {
+            opacity: 1;
+        }
+
+        .card-hover:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            background: linear-gradient(to top, rgba(15, 15, 26, 0.95) 0%, rgba(15, 15, 26, 0.5) 50%, transparent 100%);
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #6366f1;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-up 6s ease-in-out infinite;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-nav {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .category-active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .modal-enter {
+            animation: modalEnter 0.3s ease-out forwards;
+        }
+
+        @keyframes modalEnter {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .grid-enter {
+            animation: gridEnter 0.5s ease-out forwards;
+        }
+
+        @keyframes gridEnter {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .download-progress {
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-body antialiased overflow-x-hidden">
+
+    <!-- Floating Particles Background -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="relative w-12 h-12 flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-xl bg-gradient-to-br from-lumina-primary to-lumina-accent opacity-20 animate-pulse-glow"></div>
+                        <div class="absolute inset-1 rounded-lg bg-lumina-dark flex items-center justify-center">
+                            <i class="fas fa-layer-group text-lumina-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-2xl font-bold tracking-tight">
+                            LUMINA<span class="gradient-text">WALL</span>
+                        </h1>
+                        <p class="text-xs text-white/40 tracking-[0.2em] uppercase">Premium Collection</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-white/70 hover:text-lumina-primary transition text-sm font-medium">Home</a>
+                    <a href="#collection" class="text-white/70 hover:text-lumina-primary transition text-sm font-medium">Collection</a>
+                    <a href="#categories" class="text-white/70 hover:text-lumina-primary transition text-sm font-medium">Categories</a>
+                    <button onclick="scrollToFeatured()" class="px-6 py-2.5 btn-primary rounded-full text-white font-bold text-sm">
+                        Explore Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl p-2">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-lumina-dark/95 border-t border-white/10 absolute w-full">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-white/70 hover:text-lumina-primary py-2 transition">Home</a>
+                <a href="#collection" class="block text-white/70 hover:text-lumina-primary py-2 transition">Collection</a>
+                <a href="#categories" class="block text-white/70 hover:text-lumina-primary py-2 transition">Categories</a>
+                <button onclick="scrollToFeatured(); toggleMobileMenu();" class="w-full py-3 btn-primary rounded-lg text-white font-bold">
+                    Explore Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-b from-lumina-dark via-[#0a0a14] to-[#0a0a14]"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%236366f1\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <!-- Animated Background Glow -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-lumina-primary/20 rounded-full blur-[128px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-lumina-accent/20 rounded-full blur-[128px] animate-pulse delay-1000"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-float cursor-pointer hover:bg-white/10 transition">
+                <span class="w-2 h-2 rounded-full bg-lumina-primary animate-pulse"></span>
+                <span class="text-sm text-white/60">Over 1000+ Premium Wallpapers</span>
+            </div>
+
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight">
+                ELEVATE YOUR
+                <span class="block gradient-text">SCREEN AESTHETIC</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-12 leading-relaxed">
+                Discover the ultimate collection of 4K and 8K wallpapers. 
+                From breathtaking landscapes to abstract digital art, find your perfect backdrop.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto mb-12">
+                <div class="relative group">
+                    <input type="text" id="search-input" placeholder="Search nature, abstract, space, minimal..." 
+                           class="w-full px-6 py-4 pl-14 bg-white/5 border border-white/10 rounded-2xl text-white placeholder-white/30 focus:outline-none focus:border-lumina-primary/50 focus:bg-white/10 transition backdrop-blur-sm"
+                           onkeypress="handleSearchKeypress(event)">
+                    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-white/30 group-focus-within:text-lumina-primary transition"></i>
+                    <button onclick="searchWallpapers()" class="absolute right-3 top-1/2 -translate-y-1/2 px-6 py-2 bg-lumina-primary/20 hover:bg-lumina-primary/30 text-lumina-primary rounded-xl text-sm font-medium transition">
+                        Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="flex justify-center gap-8 md:gap-16 text-center">
+                <div class="group cursor-default">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-lumina-primary group-hover:scale-110 transition-transform">1000+</div>
+                    <div class="text-sm text-white/40 uppercase tracking-wider">Wallpapers</div>
+                </div>
+                <div class="group cursor-default">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-lumina-primary group-hover:scale-110 transition-transform">50+</div>
+                    <div class="text-sm text-white/40 uppercase tracking-wider">Categories</div>
+                </div>
+                <div class="group cursor-default">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-lumina-primary group-hover:scale-110 transition-transform">8K</div>
+                    <div class="text-sm text-white/40 uppercase tracking-wider">Max Resolution</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce cursor-pointer" onclick="scrollToFeatured()">
+            <i class="fas fa-chevron-down text-lumina-primary/50 text-2xl hover:text-lumina-primary transition"></i>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-[#0a0a14] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">Browse by <span class="text-lumina-primary">Category</span></h2>
+                <p class="text-white/40">Find wallpapers that match your style and mood</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4" id="category-filters">
+                <button onclick="filterCategory('all')" class="category-btn category-active px-6 py-3 rounded-full border border-white/10 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-th-large"></i>
+                    All Wallpapers
+                </button>
+                <button onclick="filterCategory('nature')" class="category-btn px-6 py-3 rounded-full border border-white/10 text-white/70 hover:border-green-500/50 hover:text-green-400 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-leaf"></i>
+                    Nature
+                </button>
+                <button onclick="filterCategory('abstract')" class="category-btn px-6 py-3 rounded-full border border-white/10 text-white/70 hover:border-purple-500/50 hover:text-purple-400 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-shapes"></i>
+                    Abstract
+                </button>
+                <button onclick="filterCategory('space')" class="category-btn px-6 py-3 rounded-full border border-white/10 text-white/70 hover:border-blue-500/50 hover:text-blue-400 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-rocket"></i>
+                    Space
+                </button>
+                <button onclick="filterCategory('minimal')" class="category-btn px-6 py-3 rounded-full border border-white/10 text-white/70 hover:border-gray-400/50 hover:text-gray-300 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-minus"></i>
+                    Minimal
+                </button>
+                <button onclick="filterCategory('cyberpunk')" class="category-btn px-6 py-3 rounded-full border border-white/10 text-white/70 hover:border-pink-500/50 hover:text-pink-400 text-sm font-medium transition flex items-center gap-2">
+                    <i class="fas fa-city"></i>
+                    Cyberpunk
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wallpaper Collection -->
+    <section id="collection" class="py-20 bg-gradient-to-b from-[#0a0a14] to-lumina-dark/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-2">Featured <span class="text-lumina-primary">Collection</span></h2>
+                    <p class="text-white/40">Click any wallpaper to preview and download</p>
+                </div>
+                <div class="hidden md:flex items-center gap-2 text-sm text-white/30">
+                    <i class="fas fa-images"></i>
+                    <span id="wallpaper-count">Showing all wallpapers</span>
+                </div>
+            </div>
+
+            <!-- Wallpaper Grid -->
+            <div id="wallpaper-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Wallpapers injected via JS -->
+            </div>
+
+            <!-- No Results Message -->
+            <div id="no-results" class="hidden text-center py-20">
+                <i class="fas fa-search text-6xl text-white/10 mb-4"></i>
+                <h3 class="font-display text-2xl font-bold text-white/50 mb-2">No wallpapers found</h3>
+                <p class="text-white/30">Try adjusting your search or category filter</p>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-12" id="load-more-container">
+                <button onclick="loadMore()" class="px-8 py-4 border border-lumina-primary/30 text-lumina-primary hover:bg-lumina-primary hover:text-white rounded-full font-medium transition duration-300 flex items-center gap-2 mx-auto group">
+                    <span>Load More Wallpapers</span>
+                    <i class="fas fa-chevron-down group-hover:translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-[#0a0a14] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lumina-primary/30 transition group cursor-default">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-lumina-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-desktop text-lumina-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">8K Ultra HD</h3>
+                    <p class="text-white/50 text-sm">Crystal clear wallpapers optimized for retina displays and ultra-wide monitors.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lumina-primary/30 transition group cursor-default">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-lumina-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-mobile-alt text-lumina-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">All Devices</h3>
+                    <p class="text-white/50 text-sm">Perfectly optimized for desktop, mobile, tablet, and ultrawide screens.</p>
+                </div>
+                <div class="text-center p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-lumina-primary/30 transition group cursor-default">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-lumina-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-download text-lumina-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Free Downloads</h3>
+                    <p class="text-white/50 text-sm">All wallpapers are free to download and use for personal and commercial projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0a14] border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-layer-group text-lumina-primary text-2xl"></i>
+                    <span class="font-display text-xl font-bold">LUMINA<span class="gradient-text">WALL</span></span>
+                </div>
+                <p class="text-white/30 text-sm">© 2026 Lumina Wallpapers. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-lumina-primary hover:text-white transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-lumina-primary hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-lumina-primary hover:text-white transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-xl overflow-y-auto">
+        <button onclick="closeModal()" class="fixed top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition z-50 group">
+            <i class="fas fa-times text-xl group-hover:rotate-90 transition-transform"></i>
+        </button>
+
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="w-full max-w-6xl bg-gradient-to-br from-slate-900 to-black rounded-3xl overflow-hidden border border-white/10 shadow-2xl modal-enter">
+                <div class="grid md:grid-cols-2">
+                    <!-- Image Preview -->
+                    <div class="relative h-[400px] md:h-[600px] bg-black group">
+                        <img id="modal-image" src="" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r pointer-events-none"></div>
+                        
+                        <!-- Zoom Hint -->
+                        <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur px-3 py-1 rounded-full text-xs text-white/60 opacity-0 group-hover:opacity-100 transition">
+                            <i class="fas fa-search-plus mr-1"></i> Hover to zoom
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <div class="mb-2">
+                            <span id="modal-category" class="text-lumina-primary text-sm font-medium tracking-wider uppercase"></span>
+                        </div>
+                        <h2 id="modal-title" class="font-display text-4xl md:text-5xl font-bold mb-4"></h2>
+                        <p id="modal-description" class="text-white/50 mb-8 leading-relaxed"></p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-4 text-sm text-white/40 p-3 rounded-lg bg-white/5">
+                                <i class="fas fa-image text-lumina-primary"></i>
+                                <span id="modal-resolution">Resolution: 7680 x 4320 (8K)</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-white/40 p-3 rounded-lg bg-white/5">
+                                <i class="fas fa-file text-lumina-primary"></i>
+                                <span>Format: JPG / PNG</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-white/40 p-3 rounded-lg bg-white/5">
+                                <i class="fas fa-palette text-lumina-primary"></i>
+                                <span id="modal-color">Color Profile: sRGB</span>
+                            </div>
+                        </div>
+
+                        <!-- Download Options -->
+                        <div class="space-y-3">
+                            <p class="text-xs text-white/30 uppercase tracking-wider mb-2">Download Options</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="downloadWallpaper('8k')" class="py-3 btn-primary rounded-xl text-white font-bold flex items-center justify-center gap-2 hover:scale-105 transition-transform">
+                                    <i class="fas fa-desktop"></i>
+                                    8K Ultra HD
+                                </button>
+                                <button onclick="downloadWallpaper('4k')" class="py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-white font-bold flex items-center justify-center gap-2 transition hover:scale-105">
+                                    <i class="fas fa-tv"></i>
+                                    4K Desktop
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="downloadWallpaper('mobile')" class="py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-white font-bold flex items-center justify-center gap-2 transition hover:scale-105">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    Mobile HD
+                                </button>
+                                <button onclick="downloadWallpaper('ultrawide')" class="py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl text-white font-bold flex items-center justify-center gap-2 transition hover:scale-105">
+                                    <i class="fas fa-expand"></i>
+                                    Ultrawide
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="mt-8 pt-8 border-t border-white/10">
+                            <p class="text-xs text-white/30 uppercase tracking-wider mb-3">Tags</p>
+                            <div class="flex flex-wrap gap-2" id="modal-tags">
+                                <!-- Tags injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Progress Modal -->
+    <div id="download-modal" class="fixed inset-0 z-[200] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-lumina-surface border border-white/10 rounded-2xl p-8 max-w-md w-full">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 rounded-full bg-lumina-primary/20 flex items-center justify-center">
+                    <i class="fas fa-download text-lumina-primary text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold">Downloading...</h3>
+                    <p class="text-white/50 text-sm" id="download-filename">wallpaper-8k.jpg</p>
+                </div>
+            </div>
+            
+            <div class="space-y-2 mb-4">
+                <div class="flex justify-between text-sm">
+                    <span class="text-white/60" id="download-size">0 MB / 12 MB</span>
+                    <span class="text-lumina-primary font-medium" id="download-percent">0%</span>
+                </div>
+                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                    <div id="download-progress" class="h-full bg-gradient-to-r from-lumina-primary to-lumina-accent download-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <button onclick="cancelDownload()" class="w-full py-3 border border-white/20 rounded-xl text-white/60 hover:text-white hover:border-white/40 transition">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <!-- Download Complete Toast -->
+    <div id="download-toast" class="fixed bottom-6 right-6 z-[200] bg-lumina-primary text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <div>
+            <p class="font-bold">Download Complete!</p>
+            <p class="text-sm opacity-80">Your wallpaper has been saved</p>
+        </div>
+    </div>
+
+    <script>
+        // Wallpaper Database with high-quality images from Unsplash
+        const wallpapers = [
+            {
+                id: 1,
+                title: 'Misty Mountain Peaks',
+                category: 'nature',
+                description: 'Serene mountain peaks emerging through morning mist, capturing the raw beauty of alpine wilderness at golden hour.',
+                image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
+                photographer: 'Kal Visuals',
+                resolution: '7680 x 4320',
+                tags: ['Mountains', 'Mist', 'Nature', 'Landscape', 'Sunrise'],
+                color: 'Blue/Gray'
+            },
+            {
+                id: 2,
+                title: 'Neon Cyberpunk City',
+                category: 'cyberpunk',
+                description: 'Futuristic cityscape bathed in neon lights and rain, embodying the essence of cyberpunk aesthetics.',
+                image: 'https://images.unsplash.com/photo-1515630278258-407f66498911?w=800&q=80',
+                photographer: 'Sean Foley',
+                resolution: '7680 x 4320',
+                tags: ['Cyberpunk', 'Neon', 'City', 'Night', 'Futuristic'],
+                color: 'Pink/Purple'
+            },
+            {
+                id: 3,
+                title: 'Abstract Fluid Art',
+                category: 'abstract',
+                description: 'Vibrant fluid art composition with swirling colors creating a mesmerizing abstract pattern.',
+                image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80',
+                photographer: 'Pawel Czerwinski',
+                resolution: '7680 x 4320',
+                tags: ['Abstract', 'Fluid', 'Colorful', 'Art', 'Texture'],
+                color: 'Multi-color'
+            },
+            {
+                id: 4,
+                title: 'Deep Space Nebula',
+                category: 'space',
+                description: 'Stunning view of a distant nebula with vibrant cosmic clouds and star formations.',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80',
+                photographer: 'NASA',
+                resolution: '7680 x 4320',
+                tags: ['Space', 'Nebula', 'Stars', 'Cosmos', 'Galaxy'],
+                color: 'Purple/Blue'
+            },
+            {
+                id: 5,
+                title: 'Minimalist Architecture',
+                category: 'minimal',
+                description: 'Clean architectural lines and geometric shapes in a minimalist white composition.',
+                image: 'https://images.unsplash.com/photo-1486718448742-163732cd1544?w=800&q=80',
+                photographer: 'Simone Hutsch',
+                resolution: '7680 x 4320',
+                tags: ['Minimal', 'Architecture', 'White', 'Geometric', 'Clean'],
+                color: 'White/Gray'
+            },
+            {
+                id: 6,
+                title: 'Northern Lights',
+                category: 'nature',
+                description: 'Aurora borealis dancing across the night sky over a frozen landscape.',
+                image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=80',
+                photographer: 'Lightscape',
+                resolution: '7680 x 4320',
+                tags: ['Aurora', 'Northern Lights', 'Night', 'Nature', 'Sky'],
+                color: 'Green/Blue'
+            },
+            {
+                id: 7,
+                title: 'Digital Waves',
+                category: 'abstract',
+                description: 'Flowing digital waves with iridescent colors creating a sense of motion and depth.',
+                image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=800&q=80',
+                photographer: 'Richard Horvath',
+                resolution: '7680 x 4320',
+                tags: ['Abstract', 'Waves', 'Digital', 'Gradient', 'Flow'],
+                color: 'Blue/Purple'
+            },
+            {
+                id: 8,
+                title: 'Tokyo Night Streets',
+                category: 'cyberpunk',
+                description: 'Rain-soaked streets of Tokyo illuminated by neon signs and street lights.',
+                image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800&q=80',
+                photographer: 'Jezael Melgoza',
+                resolution: '7680 x 4320',
+                tags: ['Tokyo', 'Night', 'Urban', 'Neon', 'City'],
+                color: 'Red/Blue'
+            },
+            {
+                id: 9,
+                title: 'Ocean Sunset',
+                category: 'nature',
+                description: 'Golden sunset reflecting off calm ocean waters with dramatic cloud formations.',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+                photographer: 'Sean Oulashin',
+                resolution: '7680 x 4320',
+                tags: ['Ocean', 'Sunset', 'Beach', 'Nature', 'Gold'],
+                color: 'Orange/Gold'
+            },
+            {
+                id: 10,
+                title: 'Geometric Patterns',
+                category: 'minimal',
+                description: 'Bold geometric patterns with contrasting colors in a modern minimalist style.',
+                image: 'https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=800&q=80',
+                photographer: 'Pawel Czerwinski',
+                resolution: '7680 x 4320',
+                tags: ['Geometric', 'Minimal', 'Pattern', 'Abstract', 'Modern'],
+                color: 'Black/White'
+            },
+            {
+                id: 11,
+                title: 'Galaxy Center',
+                category: 'space',
+                description: 'View towards the center of our galaxy with dense star fields and cosmic dust.',
+                image: 'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80',
+                photographer: 'Vincent Guth',
+                resolution: '7680 x 4320',
+                tags: ['Galaxy', 'Stars', 'Space', 'Night Sky', 'Cosmos'],
+                color: 'Blue/Black'
+            },
+            {
+                id: 12,
+                title: 'Cherry Blossom',
+                category: 'nature',
+                description: 'Delicate cherry blossoms in full bloom with soft pink petals against a clear sky.',
+                image: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800&q=80',
+                photographer: 'Arno Smit',
+                resolution: '7680 x 4320',
+                tags: ['Cherry Blossom', 'Spring', 'Pink', 'Nature', 'Flowers'],
+                color: 'Pink/White'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let displayedCount = 8;
+        let currentWallpaper = null;
+        let downloadInterval = null;
+
+        // Initialize particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                
+                // Random colors
+                const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#3b82f6'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // Scroll to featured section
+        function scrollToFeatured() {
+            document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Render wallpapers
+        function renderWallpapers(filter = 'all', searchTerm = '') {
+            const grid = document.getElementById('wallpaper-grid');
+            const noResults = document.getElementById('no-results');
+            const loadMoreBtn = document.getElementById('load-more-container');
+            
+            let filtered = wallpapers;
+            
+            // Apply category filter
+            if (filter !== 'all') {
+                filtered = filtered.filter(w => w.category === filter);
+            }
+            
+            // Apply search filter
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(w => 
+                    w.title.toLowerCase().includes(term) || 
+                    w.description.toLowerCase().includes(term) ||
+                    w.tags.some(tag => tag.toLowerCase().includes(term))
+                );
+            }
+            
+            // Update count text
+            document.getElementById('wallpaper-count').textContent = 
+                `Showing ${Math.min(displayedCount, filtered.length)} of ${filtered.length} wallpapers`;
+            
+            // Clear grid
+            grid.innerHTML = '';
+            
+            // Show no results message if empty
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                loadMoreBtn.classList.add('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+            
+            // Show/hide load more button
+            if (displayedCount >= filtered.length) {
+                loadMoreBtn.classList.add('hidden');
+            } else {
+                loadMoreBtn.classList.remove('hidden');
+            }
+            
+            // Render cards
+            filtered.slice(0, displayedCount).forEach((wallpaper, index) => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-2xl overflow-hidden cursor-pointer card-hover bg-white/5 border border-white/10 grid-enter';
+                card.style.animationDelay = `${index * 0.05}s`;
+                card.onclick = () => openModal(wallpaper);
+                
+                card.innerHTML = `
+                    <div class="aspect-[3/4] overflow-hidden">
+                        <img src="${wallpaper.image}" alt="${wallpaper.title}" 
+                             class="w-full h-full object-cover transition-transform duration-500" loading="lazy">
+                    </div>
+                    <div class="overlay absolute inset-0 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-lumina-primary text-xs font-medium uppercase tracking-wider mb-1">${wallpaper.category}</span>
+                        <h3 class="font-display text-xl font-bold mb-2">${wallpaper.title}</h3>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-white/60 text-sm">
+                                <i class="fas fa-expand"></i>
+                                <span>${wallpaper.resolution}</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-lumina-primary flex items-center justify-center">
+                                <i class="fas fa-download text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-black/50 backdrop-blur px-3 py-1 rounded-full text-xs text-white/80 border border-white/10">
+                        <i class="fas fa-camera mr-1"></i> ${wallpaper.photographer}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter by category
+        function filterCategory(category) {
+            currentCategory = category;
+            displayedCount = 8;
+            
+            // Update button states
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('category-active');
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add('category-active');
+                }
+            });
+            
+            const searchTerm = document.getElementById('search-input').value;
+            renderWallpapers(category, searchTerm);
+        }
+
+        // Search functionality
+        function searchWallpapers() {
+            const searchTerm = document.getElementById('search-input').value;
+            displayedCount = 8;
+            renderWallpapers(currentCategory, searchTerm);
+        }
+
+        function handleSearchKeypress(event) {
+            if (event.key === 'Enter') {
+                searchWallpapers();
+            }
+        }
+
+        // Load more wallpapers
+        function loadMore() {
+            displayedCount += 4;
+            const searchTerm = document.getElementById('search-input').value;
+            renderWallpapers(currentCategory, searchTerm);
+        }
+
+        // Modal functions
+        function openModal(wallpaper) {
+            currentWallpaper = wallpaper;
+            const modal = document.getElementById('preview-modal');
+            
+            document.getElementById('modal-image').src = wallpaper.image;
+            document.getElementById('modal-title').textContent = wallpaper.title;
+            document.getElementById('modal-description').textContent = wallpaper.description;
+            document.getElementById('modal-category').textContent = wallpaper.category;
+            document.getElementById('modal-resolution').textContent = `Resolution: ${wallpaper.resolution}`;
+            document.getElementById('modal-color').textContent = `Color Profile: ${wallpaper.color}`;
+            
+            // Render tags
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = wallpaper.tags.map(tag => 
+                `<span class="px-3 py-1 rounded-full bg-white/10 text-white/60 text-xs border border-white/10 hover:border-lumina-primary/50 hover:text-lumina-primary transition cursor-pointer">#${tag}</span>`
+            ).join('');
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            currentWallpaper = null;
+        }
+
+        // Close modal on background click
+        document.getElementById('preview-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Download functionality with progress simulation
+        function downloadWallpaper(type) {
+            if (!currentWallpaper) return;
+            
+            const modal = document.getElementById('download-modal');
+            const progressBar = document.getElementById('download-progress');
+            const percentText = document.getElementById('download-percent');
+            const sizeText = document.getElementById('download-size');
+            const filenameText = document.getElementById('download-filename');
+            
+            // Set filename based on type
+            const filename = `lumina-${currentWallpaper.id}-${type}.jpg`;
+            filenameText.textContent = filename;
+            
+            // Show download modal
+            modal.classList.remove('hidden');
+            
+            // Simulate download progress
+            let progress = 0;
+            const totalSize = type === '8k' ? 24 : type === '4k' ? 12 : type === 'ultrawide' ? 15 : 4;
+            
+            downloadInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(downloadInterval);
+                    
+                    // Complete download
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        showDownloadComplete();
+                        
+                        // Actual download trigger
+                        const link = document.createElement('a');
+                        link.href = currentWallpaper.image;
+                        link.download = filename;
+                        link.target = '_blank';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    }, 500);
+                }
+                
+                // Update UI
+                const currentSize = ((progress / 100) * totalSize).toFixed(1);
+                progressBar.style.width = progress + '%';
+                percentText.textContent = Math.floor(progress) + '%';
+                sizeText.textContent = `${currentSize} MB / ${totalSize} MB`;
+                
+            }, 200);
+        }
+
+        function cancelDownload() {
+            if (downloadInterval) {
+                clearInterval(downloadInterval);
+                downloadInterval = null;
+            }
+            document.getElementById('download-modal').classList.add('hidden');
+        }
+
+        function showDownloadComplete() {
+            const toast = document.getElementById('download-toast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(15, 15, 26, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(15, 15, 26, 0.8)';
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            renderWallpapers();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                cancelDownload();
+            }
+        });
+    </script>
+</body>
+</html>

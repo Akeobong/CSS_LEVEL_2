@@ -3,125 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant Ordering System</title>
+    <title>Order Online - All You Can Eat</title>
+    <link rel="icon" type="image/jpeg" href="./img/restaurant.jpg">
     <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-        .menu-item {
-            display: flex;
-            justify-content: space-between;
-            margin: 10px 0;
-        }
-        .cart {
-            margin-top: 20px;
-            border-top: 1px solid #ccc;
-            padding-top: 20px;
-        }
-    </style>
 </head>
 <body>
     <header>
         <div class="container">
             <div id="branding">
-                
-                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+                <img src="./img/restaurant.jpg" alt="All You Can Eat Logo" class="restaurant-logo">
+                <div>
+                    <h1><span class="highlight">All You Can Eat®</span></h1>
+                    <p class="tagline">Premium Dining Experience</p>
+                </div>
             </div>
             
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="about.html">About</a></li>
                     <li><a href="menu.html">Menu</a></li>
-                    <li class="current"><a href="ordering_system.html">Order Here</a></li>
-                    <li><a href="reservation1.html">Reservations</a></li>
+                    <li class="current"><a href="ordering_system.html">Order</a></li>
+                    <li><a href="reservation1.html">Reserve</a></li>
                     <li><a href="customerfeedback.html">Feedback</a></li>
-                    <li><a href="Map.html">Map</a></li>
-                   
+                    <li><a href="Map.html">Location</a></li>
                 </ul>
             </nav>
         </div>
     </header>
-    <h1>Restaurant Menu</h1>
-    <div id="menu">
-        <div class="menu-item">
-            <span>Rice and Stew</span>
-            <button onclick="addToCart('Rice and Stew', 1.99)">Add to Cart - $1.99</button>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Order Online</h1>
+            <p>Quick and easy ordering from your favorite restaurant</p>
         </div>
-        <div class="menu-item">
-            <span>Jollof rice</span>
-            <button onclick="addToCart('Jollof rice', 2.49)">Add to Cart - $2.49</button>
+    </section>
+
+    <section id="showcase">
+        <div class="container">
+            <article id="main-col" style="width: 60%; float: left;">
+                <h2>Select Your Items</h2>
+                <div class="order-menu">
+                    <div class="order-item">
+                        <span>Rice and Stew</span>
+                        <span class="price">₦1,500</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Rice and Stew', 1500)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Jollof Rice</span>
+                        <span class="price">₦1,800</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Jollof Rice', 1800)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Swallow</span>
+                        <span class="price">₦2,500</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Swallow', 2500)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Spaghetti</span>
+                        <span class="price">₦1,200</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Spaghetti', 1200)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Beans</span>
+                        <span class="price">₦900</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Beans', 900)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Fried Rice</span>
+                        <span class="price">₦1,500</span>
+                        <label>Portions:
+                            <select class="portion-select">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </label>
+                        <button class="btn btn-small" onclick="addToCartWithPortions(this, 'Fried Rice', 1500)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Cold Drinks</span>
+                        <span class="price">₦500</span>
+                        <button class="btn btn-small" onclick="addToCart('Cold Drinks', 500)">Add</button>
+                    </div>
+                    <div class="order-item">
+                        <span>Premium Beverages</span>
+                        <span class="price">₦4,500</span>
+                        <button class="btn btn-small" onclick="addToCart('Premium Beverages', 4500)">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <aside id="sidebar" style="width: 35%; float: right;">
+                <div class="order-summary">
+                    <h3>Your Order</h3>
+                    <div id="cart-items" class="cart-items-list"></div>
+                    <div id="total-price" class="total-section"></div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="checkout()">Complete Order</button>
+                </div>
+            </aside>
         </div>
-        <div class="menu-item">
-            <span>Swallow</span>
-            <button onclick="addToCart('Swallow', 2.99)">Add to Cart - $2.99</button>
-        </div>
-        <div class="menu-item">
-            <span>Spaghetti</span>
-            <button onclick="addToCart('Spaghetti', 2.99)">Add to Cart - $2.99</button>
-        </div>
-        <div class="menu-item">
-            <span>Beans</span>
-            <button onclick="addToCart('Beans', 1.49)">Add to Cart - $1.49</button>
-        </div>
-        <div class="menu-item">
-            <span>Fried Rice</span>
-            <button onclick="addToCart('Fried Rice', 2.99)">Add to Cart - $2.99</button>
-        </div>
-        <div class="menu-item">
-            <span>Cold Drinks</span>
-            <button onclick="addToCart('Cold Drinks', 0.49)">Add to Cart - $0.49</button>
-        </div>
-        <div class="menu-item">
-            <span>Alcohol</span>
-            <button onclick="addToCart('Alcohol', 6.49)">Add to Cart - $6.49</button>
+    </section>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmation-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="confirmation-success">
+                <div class="success-icon">✓</div>
+                <h2>Order Confirmed!</h2>
+                <p class="success-message">Your order has been placed successfully.</p>
+                
+                <div class="order-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Order ID:</span>
+                        <span class="detail-value" id="order-id"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Order Total:</span>
+                        <span class="detail-value" id="order-total"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Estimated Time:</span>
+                        <span class="detail-value">30-45 minutes</span>
+                    </div>
+                </div>
+
+                <div class="info-message">
+                    <p><strong>What's Next?</strong></p>
+                    <p>Your order is being prepared. You'll receive a notification when it's ready for pickup.</p>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="menu.html" class="btn btn-secondary">Continue Shopping</a>
+                    <a href="index.html" class="btn btn-primary">Back to Home</a>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="cart">
-        <h2>Shopping Cart</h2>
-        <div id="cart-items"></div>
-        <div id="total-price"></div>
-        <button onclick="checkout()"><a href="order online.html">Checkout</a></button>
-    </div><br><br>
-
-    <button><a href="order online.html">Order now</a></button>
-
     <footer>
-        <p>All you can eat&reg; Restaurants, Copyrights &copy; 2024</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p>Premium all-you-can-eat restaurant offering exceptional dining experiences.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="ordering_system.html">Order Online</a></li>
+                        <li><a href="reservation1.html">Reservations</a></li>
+                        <li><a href="Map.html">Location</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: akeobongakai15@gmail.com<br>Phone: 09023876781</p>
+                </div>
+            </div>
+            <p class="copyright">All You Can Eat® Restaurants © 2024. All rights reserved.</p>
+        </div>
     </footer>
 
     <script>
         let cart = [];
 
-        function addToCart(item, price) {
-            cart.push({ item, price });
+        function generateOrderId() {
+            return 'ORD' + Date.now().toString().slice(-8);
+        }
+
+        function addToCart(item, price, portions = 1) {
+            const existing = cart.find(ci => ci.item === item && ci.portions === portions);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ item, price, qty: 1, portions });
+            }
             displayCart();
+        }
+
+        function addToCartWithPortions(buttonEl, item, price) {
+            const container = buttonEl.closest('.order-item');
+            const select = container.querySelector('.portion-select');
+            const portions = select ? parseInt(select.value, 10) || 1 : 1;
+            addToCart(item, price, portions);
         }
 
         function displayCart() {
             let cartItems = document.getElementById('cart-items');
             let totalPrice = document.getElementById('total-price');
             cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+                totalPrice.innerHTML = '';
+                return;
+            }
+
             let total = 0;
 
-            cart.forEach(cartItem => {
-                cartItems.innerHTML += `<p>${cartItem.item} - $${cartItem.price.toFixed(2)}</p>`;
-                total += cartItem.price;
+            cart.forEach((cartItem, index) => {
+                const lineTotal = cartItem.price * cartItem.portions * cartItem.qty;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <span class="cart-item-name">${cartItem.item} <small>×${cartItem.qty}</small> <small>(${cartItem.portions} portion${cartItem.portions>1? 's':''})</small></span>
+                        <span class="cart-item-price">₦${lineTotal.toLocaleString('en-NG')}</span>
+                        <div class="cart-item-actions">
+                            <button class="btn-qty" onclick="changeQty(${index}, -1)">-</button>
+                            <button class="btn-qty" onclick="changeQty(${index}, 1)">+</button>
+                            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>`;
+                total += lineTotal;
             });
 
-            totalPrice.innerHTML = `<p>Total: $${total.toFixed(2)}</p>`;
+            totalPrice.innerHTML = `<div class="cart-total"><strong>Total: ₦${total.toLocaleString('en-NG')}</strong></div>`;
+        }
+
+        function changeQty(index, delta) {
+            const item = cart[index];
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart.splice(index, 1);
+            }
+            displayCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            displayCart();
         }
 
         function checkout() {
-            alert('Thank you for your order!');
+            if (cart.length === 0) {
+                alert('Please add items to your cart!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty * (item.portions || 1), 0);
+            const orderId = generateOrderId();
+
+            document.getElementById('order-id').textContent = orderId;
+            document.getElementById('order-total').textContent = '₦' + total.toLocaleString('en-NG');
+            document.getElementById('confirmation-modal').style.display = 'flex';
+
+            // Reset cart
             cart = [];
             displayCart();
         }
+
+        displayCart();
     </script>
 
-<script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
-</script>
+    <script type="text/javascript" src="./javascript_restaurant.js"></script>
 </body>
 </html>

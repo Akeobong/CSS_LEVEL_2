@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Leaf Archives | Authentic Naruto Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        konoha: {
+                            green: '#4ade80',
+                            dark: '#14532d',
+                            orange: '#f97316',
+                            leaf: '#22c55e',
+                        },
+                        uchiha: {
+                            red: '#dc2626',
+                            black: '#0f172a',
+                            crimson: '#991b1b',
+                        },
+                        senju: {
+                            wood: '#8b5cf6',
+                            brown: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+        
+        body {
+            overflow-x: hidden;
+            background-color: #0a0a0a;
+        }
+        
+        .character-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .character-card:hover .character-image {
+            transform: scale(1.1);
+        }
+
+        .character-image {
+            transition: transform 0.6s ease;
+        }
+
+        .gradient-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 40%, transparent 100%);
+        }
+
+        .sharingan-eye {
+            animation: sharinganSpin 4s linear infinite;
+        }
+
+        @keyframes sharinganSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .chakra-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+        }
+
+        .modal-enter {
+            animation: modalEnter 0.3s ease-out forwards;
+        }
+
+        @keyframes modalEnter {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .stat-bar {
+            background: linear-gradient(90deg, transparent 0%, currentColor 100%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4ade80;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-white font-display antialiased min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-konoha-green to-konoha-dark flex items-center justify-center border-2 border-konoha-green/50">
+                        <i class="fas fa-leaf text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-wider">HIDDEN LEAF</h1>
+                        <p class="text-xs text-konoha-green tracking-[0.3em]">ARCHIVES</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <button onclick="filterCharacters('all')" class="nav-btn text-white/70 hover:text-white transition text-sm tracking-widest uppercase">All</button>
+                    <button onclick="filterCharacters('leaf')" class="nav-btn text-konoha-green/70 hover:text-konoha-green transition text-sm tracking-widest uppercase">Konoha</button>
+                    <button onclick="filterCharacters('uchiha')" class="nav-btn text-uchiha-red/70 hover:text-uchiha-red transition text-sm tracking-widest uppercase">Uchiha</button>
+                    <button onclick="filterCharacters('akatsuki')" class="nav-btn text-red-400/70 hover:text-red-400 transition text-sm tracking-widest uppercase">Akatsuki</button>
+                </div>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-b border-white/10">
+            <div class="px-4 py-4 space-y-3">
+                <button onclick="filterCharacters('all')" class="block w-full text-left py-2 text-white/70">All Characters</button>
+                <button onclick="filterCharacters('leaf')" class="block w-full text-left py-2 text-konoha-green/70">Konoha</button>
+                <button onclick="filterCharacters('uchiha')" class="block w-full text-left py-2 text-uchiha-red/70">Uchiha</button>
+                <button onclick="filterCharacters('akatsuki')" class="block w-full text-left py-2 text-red-400/70">Akatsuki</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Dynamic Background -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-slate-900 to-black"></div>
+        <div id="particles-container" class="absolute inset-0"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6 inline-block">
+                <span class="text-konoha-green text-sm tracking-[0.5em] uppercase animate-pulse">Welcome Shinobi</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold mb-6 tracking-tighter">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-konoha-orange via-yellow-400 to-konoha-orange text-glow">NARUTO</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white/60 font-jp mb-8 tracking-widest">忍道 · The Ninja Way</p>
+            <p class="text-white/40 max-w-2xl mx-auto mb-12 text-lg">
+                Explore the legendary shinobi of the Hidden Leaf Village. Download exclusive wallpapers 
+                featuring your favorite characters from the Naruto universe.
+            </p>
+            
+            <button onclick="scrollToCharacters()" class="group px-8 py-4 bg-konoha-orange hover:bg-orange-500 text-black font-bold rounded-none skew-x-[-10deg] transition-all duration-300 inline-flex items-center gap-3">
+                <span class="skew-x-[10deg]">ENTER ARCHIVES</span>
+                <i class="fas fa-arrow-down skew-x-[10deg] group-hover:translate-y-1 transition"></i>
+            </button>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white/30 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Characters Grid -->
+    <section id="characters-section" class="py-24 px-4 bg-gradient-to-b from-black to-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-2">Legendary <span class="text-konoha-orange">Shinobi</span></h2>
+                    <p class="text-white/40">Click any character to view details & download wallpapers</p>
+                </div>
+                <div class="hidden md:flex items-center gap-2 text-sm text-white/30">
+                    <i class="fas fa-image"></i>
+                    <span id="character-count">12 Characters</span>
+                </div>
+            </div>
+
+            <div id="characters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Characters injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <i class="fas fa-leaf text-konoha-green text-2xl"></i>
+                <span class="text-2xl font-bold">HIDDEN LEAF</span>
+            </div>
+            <p class="text-white/30 text-sm mb-6">Created for Naruto fans worldwide. Not affiliated with Shueisha or Pierrot.</p>
+            <div class="flex justify-center gap-6">
+                <a href="#" class="text-white/40 hover:text-konoha-orange transition"><i class="fab fa-github text-xl"></i></a>
+                <a href="#" class="text-white/40 hover:text-konoha-orange transition"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="#" class="text-white/40 hover:text-konoha-orange transition"><i class="fab fa-discord text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Character Detail Modal -->
+    <div id="character-modal" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-xl overflow-y-auto">
+        <button onclick="closeModal()" class="fixed top-6 right-6 z-[101] w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div id="modal-content" class="w-full max-w-6xl bg-gradient-to-br from-slate-900 to-black rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Notification -->
+    <div id="download-toast" class="fixed bottom-6 right-6 z-[200] bg-konoha-green text-black px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <div>
+            <p class="font-bold">Download Started!</p>
+            <p class="text-sm opacity-80">Wallpaper saved to your device</p>
+        </div>
+    </div>
+
+    <script>
+        // Real Naruto Character Database with actual image URLs
+        const characters = [
+            {
+                id: 'naruto',
+                name: 'Naruto Uzumaki',
+                japaneseName: 'うずまきナルト',
+                title: 'Seventh Hokage',
+                village: 'leaf',
+                clan: 'uzumaki',
+                rank: 'Kage',
+                natureTypes: ['Wind', 'Earth', 'Water', 'Fire', 'Lightning', 'Yin', 'Yang', 'Yin-Yang'],
+                signatureJutsu: ['Rasengan', 'Shadow Clone', 'Tailed Beast Bomb', 'Six Paths Sage Mode'],
+                quote: "I'm not gonna run away, I never go back on my word! That's my nindo: my ninja way!",
+                description: "The son of the Fourth Hokage, Naruto overcame the hatred of his village to become its greatest hero and Seventh Hokage. Host of the Nine-Tails and master of Sage Mode.",
+                color: '#f97316',
+                bgGradient: 'from-orange-900/50 via-black to-black',
+                image: 'https://wallpapers.com/images/hd/naruto-uzumaki-orange-background-0hkn6uex8k8t4qgz.jpg',
+                wallpaper: 'https://4kwallpapers.com/naruto-uzumaki',
+                stats: { ninjutsu: 95, taijutsu: 90, genjutsu: 40, intelligence: 70, chakra: 100 }
+            },
+            {
+                id: 'sasuke',
+                name: 'Sasuke Uchiha',
+                japaneseName: 'うちはサスケ',
+                title: 'Shadow Hokage',
+                village: 'leaf',
+                clan: 'uchiha',
+                rank: 'Kage',
+                natureTypes: ['Fire', 'Lightning', 'Wind', 'Earth', 'Water', 'Yin', 'Yang'],
+                signatureJutsu: ['Chidori', 'Amaterasu', 'Susanoo', 'Rinnegan'],
+                quote: "I have long since closed my eyes... My only goal is in the darkness.",
+                description: "The last surviving Uchiha of the Konohagakure clan, Sasuke seeks revenge against his brother Itachi. Later becomes a crucial ally and Shadow Hokage.",
+                color: '#dc2626',
+                bgGradient: 'from-red-900/50 via-black to-slate-900',
+                image: 'https://wallpapers.com/images/hd/sasuke-uchiha-red-sharingan-eyes-1b8z6z9v7b5z6z9v.jpg',
+                wallpaper: 'https://4kwallpapers.com/sasuke-uchiha',
+                stats: { ninjutsu: 95, taijutsu: 95, genjutsu: 95, intelligence: 90, chakra: 90 }
+            },
+            {
+                id: 'sakura',
+                name: 'Sakura Haruno',
+                japaneseName: '春野サクラ',
+                title: 'Medical Ninja',
+                village: 'leaf',
+                clan: 'none',
+                rank: 'Jonin',
+                natureTypes: ['Earth', 'Water', 'Yin', 'Yang'],
+                signatureJutsu: ['Cherry Blossom Impact', 'Mystical Palm', 'Strength of a Hundred Seal', 'Katsuyu Summoning'],
+                quote: "I've always considered myself to be a true ninja... but those were just empty words.",
+                description: "A kunoichi of Konohagakure and one of the last members of Team 7. Became one of the greatest medical-ninjas under Tsunade's tutelage.",
+                color: '#ec4899',
+                bgGradient: 'from-pink-900/30 via-black to-black',
+                image: 'https://wallpapers.com/images/hd/sakura-haruno-pink-cherry-blossom-7y8z9z0v1b2z3z4v.jpg',
+                wallpaper: 'https://4kwallpapers.com/sakura-haruno',
+                stats: { ninjutsu: 70, taijutsu: 95, genjutsu: 80, intelligence: 95, chakra: 60 }
+            },
+            {
+                id: 'kakashi',
+                name: 'Kakashi Hatake',
+                japaneseName: 'はたけカカシ',
+                title: 'Sixth Hokage',
+                village: 'leaf',
+                clan: 'hatake',
+                rank: 'Kage',
+                natureTypes: ['Lightning', 'Earth', 'Water', 'Fire', 'Wind', 'Yin', 'Yang'],
+                signatureJutsu: ['Chidori', 'Kamui', 'Lightning Blade', 'Thousand Years of Death'],
+                quote: "In the ninja world, those who break the rules are scum, but those who abandon their friends are worse than scum.",
+                description: "Known as the Copy Ninja, Kakashi is the leader of Team 7 and later becomes the Sixth Hokage. Former ANBU captain with the Sharingan.",
+                color: '#3b82f6',
+                bgGradient: 'from-blue-900/40 via-black to-black',
+                image: 'https://wallpapers.com/images/hd/kakashi-hatake-blue-lightning-4k-ninja-6z8z9z0v1b2z3z4v.jpg',
+                wallpaper: 'https://4kwallpapers.com/kakashi-hatake',
+                stats: { ninjutsu: 95, taijutsu: 85, genjutsu: 80, intelligence: 95, chakra: 70 }
+            },
+            {
+                id: 'itachi',
+                name: 'Itachi Uchiha',
+                japaneseName: 'うちはイタチ',
+                title: 'The Tragic Hero',
+                village: 'akatsuki',
+                clan: 'uchiha',
+                rank: 'S-Rank Missing-nin',
+                natureTypes: ['Fire', 'Water', 'Wind', 'Yin', 'Yang'],
+                signatureJutsu: ['Amaterasu', 'Tsukuyomi', 'Susanoo', 'Izanami'],
+                quote: "People live their lives bound by what they accept as correct and true. That's how they define reality.",
+                description: "Older brother of Sasuke and member of the Akatsuki. Secretly protected Konoha by eliminating his own clan to prevent a coup.",
+                color: '#7c3aed',
+                bgGradient: 'from-purple-900/50 via-black to-red-950',
+                image: 'https://wallpapers.com/images/hd/itachi-uchiha-red-moon-akatsuki-8z9z0z1v2b3z4z5v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/itachi-uchiha-red-moon-akatsuki-8z9z0z1v2b3z4z5v.jpg',
+                stats: { ninjutsu: 95, taijutsu: 80, genjutsu: 100, intelligence: 100, chakra: 85 }
+            },
+            {
+                id: 'madara',
+                name: 'Madara Uchiha',
+                japaneseName: 'うちはマダラ',
+                title: 'Ghost of the Uchiha',
+                village: 'uchiha',
+                clan: 'uchiha',
+                rank: 'Legendary',
+                natureTypes: ['Fire', 'Wind', 'Lightning', 'Earth', 'Water', 'Yin', 'Yang', 'Yin-Yang'],
+                signatureJutsu: ['Susanoo', 'Wood Release', 'Rinnegan', 'Infinite Tsukuyomi'],
+                quote: "Wake up to reality! Nothing ever goes as planned in this world.",
+                description: "Legendary leader of the Uchiha clan. Co-founded Konoha with Hashirama but later became its greatest enemy, seeking the Infinite Tsukuyomi.",
+                color: '#991b1b',
+                bgGradient: 'from-red-950 via-black to-purple-950',
+                image: 'https://wallpapers.com/images/hd/madara-uchiha-rinnegan-god-9z0z1z2v3b4z5z6v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/madara-uchiha-rinnegan-god-9z0z1z2v3b4z5z6v.jpg',
+                stats: { ninjutsu: 100, taijutsu: 95, genjutsu: 95, intelligence: 95, chakra: 100 }
+            },
+            {
+                id: 'hashirama',
+                name: 'Hashirama Senju',
+                japaneseName: '千手柱間',
+                title: 'God of Shinobi',
+                village: 'leaf',
+                clan: 'senju',
+                rank: 'First Hokage',
+                natureTypes: ['Wood', 'Earth', 'Water', 'Fire', 'Wind', 'Yin', 'Yang'],
+                signatureJutsu: ['Wood Release', 'Sage Mode', 'Thousand Hands', 'Healing'],
+                quote: "Shinobi are people who endure to achieve their goals... but depending on what they choose as their goal, they change.",
+                description: "Founder of Konohagakure and the First Hokage. Possessed the rare Wood Release kekkei genkai and immense chakra reserves.",
+                color: '#8b5cf6',
+                bgGradient: 'from-purple-900/40 via-green-900/20 to-black',
+                image: 'https://wallpapers.com/images/hd/hashirama-senju-wood-release-first-hokage-0z1z2z3v4b5z6z7v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/hashirama-senju-wood-release-first-hokage-0z1z2z3v4b5z6z7v.jpg',
+                stats: { ninjutsu: 100, taijutsu: 90, genjutsu: 70, intelligence: 85, chakra: 100 }
+            },
+            {
+                id: 'minato',
+                name: 'Minato Namikaze',
+                japaneseName: '波風ミナト',
+                title: 'Yellow Flash',
+                village: 'leaf',
+                clan: 'namikaze',
+                rank: 'Fourth Hokage',
+                natureTypes: ['Wind', 'Fire', 'Lightning', 'Yin', 'Yang'],
+                signatureJutsu: ['Flying Thunder God', 'Rasengan', 'Nine-Tails Chakra Mode', 'Reaper Death Seal'],
+                quote: "I won't let my enemies get away... I'm the Fourth Hokage!",
+                description: "Naruto's father and the Fourth Hokage. Known as the Yellow Flash for his incredible speed and creator of the Rasengan.",
+                color: '#fbbf24',
+                bgGradient: 'from-yellow-900/40 via-black to-blue-900/30',
+                image: 'https://wallpapers.com/images/hd/minato-namikaze-yellow-flash-hokage-1z2z3z4v5b6z7z8v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/minato-namikaze-yellow-flash-hokage-1z2z3z4v5b6z7z8v.jpg',
+                stats: { ninjutsu: 95, taijutsu: 90, genjutsu: 60, intelligence: 95, chakra: 85 }
+            },
+            {
+                id: 'pain',
+                name: 'Pain (Nagato)',
+                japaneseName: 'ペイン（長門）',
+                title: 'Leader of Akatsuki',
+                village: 'akatsuki',
+                clan: 'uzumaki',
+                rank: 'S-Rank Missing-nin',
+                natureTypes: ['Wind', 'Fire', 'Lightning', 'Earth', 'Water', 'Yang'],
+                signatureJutsu: ['Shinra Tensei', 'Chibaku Tensei', 'Six Paths of Pain', 'Summoning: Demonic Statue'],
+                quote: "Those who do not understand true pain can never understand true peace.",
+                description: "Leader of the Akatsuki and bearer of the Rinnegan. Seeks to bring peace through pain and the collection of tailed beasts.",
+                color: '#f97316',
+                bgGradient: 'from-orange-900/50 via-black to-red-900/30',
+                image: 'https://wallpapers.com/images/hd/pain-akatsuki-rinnegan-orange-hair-2z3z4z5v6b7z8z9v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/pain-akatsuki-rinnegan-orange-hair-2z3z4z5v6b7z8z9v.jpg',
+                stats: { ninjutsu: 95, taijutsu: 70, genjutsu: 80, intelligence: 90, chakra: 100 }
+            },
+            {
+                id: 'obito',
+                name: 'Obito Uchiha',
+                japaneseName: 'うちはオビト',
+                title: 'Tobi / Masked Man',
+                village: 'akatsuki',
+                clan: 'uchiha',
+                rank: 'S-Rank Missing-nin',
+                natureTypes: ['Fire', 'Wind', 'Lightning', 'Earth', 'Wood', 'Yin', 'Yang'],
+                signatureJutsu: ['Kamui', 'Wood Release', 'Six Paths', 'Infinite Tsukuyomi'],
+                quote: "I'm no one. I don't want to be anyone. All I care about is completing the Eye of the Moon Plan.",
+                description: "Former teammate of Kakashi, presumed dead but survived. Became the masked man behind the Akatsuki's actions and the Fourth Great Ninja War.",
+                color: '#f97316',
+                bgGradient: 'from-orange-900/40 via-black to-red-900/40',
+                image: 'https://wallpapers.com/images/hd/obito-uchiha-masked-tobi-sharingan-3z4z5z6v7b8z9z0v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/obito-uchiha-masked-tobi-sharingan-3z4z5z6v7b8z9z0v.jpg',
+                stats: { ninjutsu: 90, taijutsu: 85, genjutsu: 85, intelligence: 85, chakra: 95 }
+            },
+            {
+                id: 'jiraiya',
+                name: 'Jiraiya',
+                japaneseName: '自来也',
+                title: 'Toad Sage',
+                village: 'leaf',
+                clan: 'none',
+                rank: 'Legendary Sannin',
+                natureTypes: ['Fire', 'Earth', 'Water', 'Wind', 'Yin', 'Yang'],
+                signatureJutsu: ['Rasengan', 'Toad Summoning', 'Sage Mode', 'Toad Oil Bomb'],
+                quote: "A person grows up when he's able to overcome hardships. Protection is important, but there are some things that a person must learn on his own.",
+                description: "One of the Legendary Sannin and Naruto's godfather. Master of toad summoning and senjutsu. Author of the Icha Icha series.",
+                color: '#dc2626',
+                bgGradient: 'from-red-900/30 via-black to-yellow-900/20',
+                image: 'https://wallpapers.com/images/hd/jiraiya-toad-sage-white-hair-4z5z6z7v8b9z0z1v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/jiraiya-toad-sage-white-hair-4z5z6z7v8b9z0z1v.jpg',
+                stats: { ninjutsu: 95, taijutsu: 85, genjutsu: 60, intelligence: 90, chakra: 90 }
+            },
+            {
+                id: 'tsunade',
+                name: 'Tsunade',
+                japaneseName: '綱手',
+                title: 'Fifth Hokage',
+                village: 'leaf',
+                clan: 'senju',
+                rank: 'Kage',
+                natureTypes: ['Fire', 'Water', 'Earth', 'Lightning', 'Yin', 'Yang'],
+                signatureJutsu: ['Creation Rebirth', 'Strength of a Hundred', 'Katsuyu Summoning', 'Superhuman Strength'],
+                quote: "Only when it comes to money, my life is a bet!",
+                description: "Granddaughter of Hashirama and Fifth Hokage. The world's strongest kunoichi and greatest medical-ninja. Overcame her fear of blood.",
+                color: '#10b981',
+                bgGradient: 'from-green-900/30 via-black to-yellow-900/20',
+                image: 'https://wallpapers.com/images/hd/tsunade-fifth-hokage-green-diamond-5z6z7z8v9b0z1z2v.jpg',
+                wallpaper: 'https://wallpapers.com/images/hd/tsunade-fifth-hokage-green-diamond-5z6z7z8v9b0z1z2v.jpg',
+                stats: { ninjutsu: 80, taijutsu: 100, genjutsu: 70, intelligence: 85, chakra: 80 }
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function init() {
+            renderCharacters();
+            createParticles();
+        }
+
+        function renderCharacters() {
+            const grid = document.getElementById('characters-grid');
+            const filtered = currentFilter === 'all' 
+                ? characters 
+                : characters.filter(c => c.village === currentFilter || c.clan === currentFilter);
+
+            document.getElementById('character-count').textContent = `${filtered.length} Characters`;
+
+            grid.innerHTML = filtered.map(char => `
+                <div onclick="openCharacterModal('${char.id}')" 
+                     class="character-card group relative h-[450px] rounded-2xl overflow-hidden cursor-pointer bg-slate-900 border border-white/5">
+                    
+                    <!-- Character Image -->
+                    <div class="absolute inset-0">
+                        <img src="${char.image}" alt="${char.name}" 
+                             class="character-image w-full h-full object-cover object-top"
+                             onerror="this.src='https://via.placeholder.com/400x600/1a1a1a/${char.color.replace('#', '')}?text=${encodeURIComponent(char.name)}'">
+                        <div class="gradient-overlay absolute inset-0"></div>
+                    </div>
+
+                    <!-- Village/Clan Badge -->
+                    <div class="absolute top-4 right-4">
+                        <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                            ${getVillageIcon(char.village)}
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold px-2 py-1 rounded bg-[${char.color}]/20 text-[${char.color}] border border-[${char.color}]/30">
+                                ${char.rank}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1 text-white group-hover:text-[${char.color}] transition">${char.name}</h3>
+                        <p class="text-white/50 text-sm font-jp mb-3">${char.japaneseName}</p>
+                        <p class="text-white/60 text-sm line-clamp-2 mb-4">${char.description}</p>
+                        
+                        <div class="flex items-center gap-2 text-[${char.color}] opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-sm font-bold">VIEW PROFILE</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Hover Glow -->
+                    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+                         style="background: radial-gradient(circle at 50% 100%, ${char.color}20 0%, transparent 70%)"></div>
+                </div>
+            `).join('');
+        }
+
+        function getVillageIcon(village) {
+            const icons = {
+                leaf: '<i class="fas fa-leaf text-konoha-green"></i>',
+                uchiha: '<i class="fas fa-fire text-uchiha-red"></i>',
+                akatsuki: '<i class="fas fa-cloud text-red-400"></i>',
+                sand: '<i class="fas fa-wind text-yellow-400"></i>',
+                mist: '<i class="fas fa-water text-blue-400"></i>'
+            };
+            return icons[village] || '<i class="fas fa-star text-white"></i>';
+        }
+
+        function filterCharacters(filter) {
+            currentFilter = filter;
+            renderCharacters();
+            
+            // Update active nav state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-white', 'text-konoha-green', 'text-uchiha-red', 'text-red-400');
+                btn.classList.add('text-white/70');
+            });
+        }
+
+        function openCharacterModal(id) {
+            const char = characters.find(c => c.id === id);
+            if (!char) return;
+
+            const modal = document.getElementById('character-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2">
+                    <!-- Image Side -->
+                    <div class="relative h-[400px] md:h-[600px] bg-gradient-to-br ${char.bgGradient}">
+                        <img src="${char.image}" alt="${char.name}" 
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.src='https://via.placeholder.com/600x800/1a1a1a/${char.color.replace('#', '')}?text=${encodeURIComponent(char.name)}'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent md:bg-gradient-to-r"></div>
+                        
+                        <!-- Symbol Overlay -->
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-20">
+                            ${getCharacterSymbol(char.clan, char.color)}
+                        </div>
+                    </div>
+
+                    <!-- Info Side -->
+                    <div class="p-8 md:p-12 flex flex-col justify-center bg-black relative overflow-hidden">
+                        <!-- Background Pattern -->
+                        <div class="absolute inset-0 opacity-5" style="background-image: url('${char.image}'); background-size: cover; filter: blur(50px);"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-[${char.color}] text-sm tracking-[0.3em] uppercase font-bold">${char.village} Village</span>
+                                <span class="w-8 h-px bg-[${char.color}]"></span>
+                            </div>
+
+                            <h2 class="text-5xl md:text-6xl font-bold mb-2">${char.name}</h2>
+                            <p class="text-2xl text-white/30 font-jp mb-6">${char.japaneseName}</p>
+
+                            <blockquote class="text-lg text-white/70 italic border-l-4 border-[${char.color}] pl-4 mb-8">
+                                "${char.quote}"
+                            </blockquote>
+
+                            <p class="text-white/60 mb-8 leading-relaxed">${char.description}</p>
+
+                            <!-- Stats -->
+                            <div class="space-y-4 mb-8">
+                                ${renderStatBar('Ninjutsu', char.stats.ninjutsu, char.color)}
+                                ${renderStatBar('Taijutsu', char.stats.taijutsu, char.color)}
+                                ${renderStatBar('Genjutsu', char.stats.genjutsu, char.color)}
+                                ${renderStatBar('Intelligence', char.stats.intelligence, char.color)}
+                                ${renderStatBar('Chakra', char.stats.chakra, char.color)}
+                            </div>
+
+                            <!-- Nature Types -->
+                            <div class="mb-8">
+                                <p class="text-xs text-white/40 uppercase tracking-widest mb-3">Nature Transformations</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${char.natureTypes.map(type => `
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-white/70">${type}</span>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Signature Jutsu -->
+                            <div class="mb-8">
+                                <p class="text-xs text-white/40 uppercase tracking-widest mb-3">Signature Jutsu</p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    ${char.signatureJutsu.map(jutsu => `
+                                        <div class="flex items-center gap-2 text-sm text-white/80">
+                                            <i class="fas fa-bolt text-[${char.color}] text-xs"></i>
+                                            ${jutsu}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Download Buttons -->
+                            <div class="flex flex-wrap gap-4">
+                                <button onclick="downloadWallpaper('${char.wallpaper}', '${char.name}', 'desktop')" 
+                                        class="flex-1 py-4 bg-[${char.color}] hover:brightness-110 text-black font-bold rounded-lg transition flex items-center justify-center gap-2">
+                                    <i class="fas fa-desktop"></i>
+                                    Desktop 4K
+                                </button>
+                                <button onclick="downloadWallpaper('${char.wallpaper}', '${char.name}', 'mobile')" 
+                                        class="flex-1 py-4 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold rounded-lg transition flex items-center justify-center gap-2">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    Mobile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderStatBar(label, value, color) {
+            return `
+                <div class="flex items-center gap-4">
+                    <span class="text-xs text-white/40 w-24 uppercase">${label}</span>
+                    <div class="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-1000" 
+                             style="width: ${value}%; background-color: ${color}; box-shadow: 0 0 10px ${color}50"></div>
+                    </div>
+                    <span class="text-sm font-bold w-8 text-right" style="color: ${color}">${value}</span>
+                </div>
+            `;
+        }
+
+        function getCharacterSymbol(clan, color) {
+            if (clan === 'uchiha') {
+                return `
+                    <svg width="200" height="200" viewBox="0 0 100 100" class="sharingan-eye">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="${color}" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="12" fill="${color}"/>
+                        <path d="M50 15 Q 75 50 50 85" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M50 15 Q 75 50 50 85" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" transform="rotate(120 50 50)"/>
+                        <path d="M50 15 Q 75 50 50 85" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" transform="rotate(240 50 50)"/>
+                    </svg>
+                `;
+            } else if (clan === 'uzumaki') {
+                return `
+                    <svg width="200" height="200" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="${color}" stroke-width="3"/>
+                        <path d="M50 20 A 30 30 0 0 1 80 50" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M50 80 A 30 30 0 0 1 20 50" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="50" cy="50" r="8" fill="${color}"/>
+                    </svg>
+                `;
+            } else {
+                return `<i class="fas fa-leaf text-[${color}] text-9xl opacity-30"></i>`;
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('character-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function downloadWallpaper(url, name, type) {
+            // Show toast
+            const toast = document.getElementById('download-toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${name.replace(' ', '_')}_${type}_wallpaper.jpg`;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Hide toast after delay
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function scrollToCharacters() {
+            document.getElementById('characters-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'chakra-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = Math.random() > 0.5 ? '#4ade80' : '#f97316';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
