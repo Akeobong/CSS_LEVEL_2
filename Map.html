@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Us</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                
+                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li class><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="ordering_system.html">Order Here</a></li>
+                    <li><a href="reservation1.html">Reservations</a></li>
+                    <li><a href="customerfeedback.html">Feedback</a></li>
+                    <li class="current"><a href="Map.html">Map</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Our Location</h1>
+    <div id="map"></div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.834978560642!2d3.63826697373081!3d6.667361521477463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103be14f00000001%3A0x6fdaf3d4a440c169!2sCaleb%20University!5e0!3m2!1sen!2sng!4v1717809064252!5m2!1sen!2sng" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <!-- <script>
+        function initMap() {
+            const location = { lat: -25.344, lng: 131.036 };
+            const map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 15,
+                center: location
+            });
+            const marker = new google.maps.Marker({
+                position: location,
+                map: map
+            });
+        }
+    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+    </script>-->
+    <script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
+    </script> 
+</body>
+</html>

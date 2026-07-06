@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <style>
+        .menu-category { margin: 20px 0; }
+        .menu-item { display: none; }
+        .menu-item.active { display: block; }
+    </style>
+</head>
+<body>
+    <h1>Our Menu</h1>
+    <div class="menu-category" data-category="appetizers">Appetizers</div>
+    <div class="menu-category" data-category="mains">Main Courses</div>
+    <div class="menu-category" data-category="desserts">Desserts</div>
+
+    <div class="menu-item" data-category="appetizers">Bruschetta</div>
+    <div class="menu-item" data-category="appetizers">Stuffed Mushrooms</div>
+    <div class="menu-item" data-category="mains">Grilled Salmon</div>
+    <div class="menu-item" data-category="mains">Steak</div>
+    <div class="menu-item" data-category="desserts">Cheesecake</div>
+    <div class="menu-item" data-category="desserts">Chocolate Mousse</div>
+
+    <script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
+    </script>
+</body>
+</html>

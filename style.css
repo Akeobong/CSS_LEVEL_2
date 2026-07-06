@@ -1,0 +1,182 @@
+body { 
+    font: 15px/1.5 Arial, Helvetica,sans-serif;
+    padding: 0;
+    margin: 0;
+    background: beige;
+} 
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+}
+ul {
+    margin: 0;
+    padding: 0;
+}
+.button_1 {
+    height: 38px;
+    background: yellow;
+    border: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: #ffffff;
+}
+.dark {
+    padding: 15px;
+    background: #111010;
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+header {
+    /* background: url(img/restaurant1.jpg); */
+    background: #111010;
+    color: #ffffff;
+    padding-top: 30px;
+    min-height: 70pt;
+    border-bottom: yellow 3px solid;
+}
+header a{
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+header li{
+    float: left;
+    display: inline;
+    padding: 0 20px 0 20px;
+}
+header #branding{
+    float: left;
+}
+header #branding h1 {
+    margin: 0;
+}
+header nav{
+    float: right;
+    margin-top: 10px;
+}
+header .highlight, header .current a{
+    color: yellow;
+    font-weight: bold;
+}
+header a:hover{
+    color:red;
+    font-weight: bold;
+}
+#showcase {
+    min-height: 400px;
+    background-position: center;
+    background-size: cover;
+    text-align: center;
+    color: #111010;
+    margin-bottom: 5px;
+}
+#showcase h1 {
+    margin-top: 200px;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+#showcase h2{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif
+}
+.fontsize {
+    font-size: 90px;
+}
+#showcase p {
+    font-size: 20px;
+}
+#newsletter {
+    padding: 15px;
+    color: #ffffff;
+    background: #111010;
+    /* background: url(img/restaurant1.jpg); */
+}
+#newsletter h1 {
+    float: left;
+}
+#newsletter form {
+    float: right;
+    margin-top: 15px;
+}
+#newsletter input[type="email"]{
+    padding: 4px;
+    height: 25px;
+    width: 250px;
+}
+#boxes {
+    margin-top: 20px;
+}
+#boxes .box{
+    float: left;
+    text-align: center;
+    width: 30%;
+    padding: 10px;
+    border: #cccccc solid 1px;
+}
+#boxes .box img {
+    width: 200px;
+}
+aside#sidebar{
+    float: right;
+    width: 30%;
+    margin-top: 5px;
+}
+aside#indexsidebar{
+    float: right;
+    width: 50%;
+}
+aside#sidebar .quote input, aside#sidebar .quote textarea {
+    width: 90%;
+    padding: 5px;
+}
+article#main-col{
+    float: left;
+    width: 50%;
+}
+ul#menu li {
+    list-style: none;
+    padding: 20px;
+    border: #cccccc solid 1px;
+    margin-bottom: 5px;
+    background: #e6e6e6;
+}
+footer{
+    padding: 10px;
+    margin-top: 10px;
+    color: white;
+    background: #111010;
+    /* background: url(img/restaurant1.jpg); */
+    text-align: center;
+}
+button {
+    border-radius: 20px;
+} 
+button:hover { 
+    background: red;
+    color: white;
+} 
+.menu-category { margin: 20px 0; }
+.menu-item { display: none; }
+.menu-item.active { display: block; }
+
+body {
+    font-family: Arial, sans-serif;
+}
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+.cart {
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
+}
+.order-form {
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 20px;
+}
+

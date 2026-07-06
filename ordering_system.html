@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Ordering System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .cart {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                
+                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li class="current"><a href="ordering_system.html">Order Here</a></li>
+                    <li><a href="reservation1.html">Reservations</a></li>
+                    <li><a href="customerfeedback.html">Feedback</a></li>
+                    <li><a href="Map.html">Map</a></li>
+                   
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Restaurant Menu</h1>
+    <div id="menu">
+        <div class="menu-item">
+            <span>Rice and Stew</span>
+            <button onclick="addToCart('Rice and Stew', 1.99)">Add to Cart - $1.99</button>
+        </div>
+        <div class="menu-item">
+            <span>Jollof rice</span>
+            <button onclick="addToCart('Jollof rice', 2.49)">Add to Cart - $2.49</button>
+        </div>
+        <div class="menu-item">
+            <span>Swallow</span>
+            <button onclick="addToCart('Swallow', 2.99)">Add to Cart - $2.99</button>
+        </div>
+        <div class="menu-item">
+            <span>Spaghetti</span>
+            <button onclick="addToCart('Spaghetti', 2.99)">Add to Cart - $2.99</button>
+        </div>
+        <div class="menu-item">
+            <span>Beans</span>
+            <button onclick="addToCart('Beans', 1.49)">Add to Cart - $1.49</button>
+        </div>
+        <div class="menu-item">
+            <span>Fried Rice</span>
+            <button onclick="addToCart('Fried Rice', 2.99)">Add to Cart - $2.99</button>
+        </div>
+        <div class="menu-item">
+            <span>Cold Drinks</span>
+            <button onclick="addToCart('Cold Drinks', 0.49)">Add to Cart - $0.49</button>
+        </div>
+        <div class="menu-item">
+            <span>Alcohol</span>
+            <button onclick="addToCart('Alcohol', 6.49)">Add to Cart - $6.49</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h2>Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <div id="total-price"></div>
+        <button onclick="checkout()"><a href="order online.html">Checkout</a></button>
+    </div><br><br>
+
+    <button><a href="order online.html">Order now</a></button>
+
+    <footer>
+        <p>All you can eat&reg; Restaurants, Copyrights &copy; 2024</p>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function addToCart(item, price) {
+            cart.push({ item, price });
+            displayCart();
+        }
+
+        function displayCart() {
+            let cartItems = document.getElementById('cart-items');
+            let totalPrice = document.getElementById('total-price');
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(cartItem => {
+                cartItems.innerHTML += `<p>${cartItem.item} - $${cartItem.price.toFixed(2)}</p>`;
+                total += cartItem.price;
+            });
+
+            totalPrice.innerHTML = `<p>Total: $${total.toFixed(2)}</p>`;
+        }
+
+        function checkout() {
+            alert('Thank you for your order!');
+            cart = [];
+            displayCart();
+        }
+    </script>
+
+<script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
+</script>
+</body>
+</html>

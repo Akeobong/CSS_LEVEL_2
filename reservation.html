@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Reservation</title>
+</head>
+<body>
+    <h1>Table Reservation</h1>
+    <form id="reservation-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        <br>
+        <label for="date">Date:</label>
+        <input type="date" id="date" required>
+        <br>
+        <label for="time">Time:</label>
+        <input type="time" id="time" required>
+        <br>
+        <button type="submit">Reserve</button>
+    </form>
+    <div id="confirmation" style="display: none;">
+        <h2>Reservation Confirmed</h2>
+        <p id="confirmation-message"></p>
+    </div>
+
+    
+</body>
+</html>

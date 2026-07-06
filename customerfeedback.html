@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                
+                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="ordering_system.html">Order Here</a></li>
+                    <li><a href="reservation1.html">Reservations</a></li>
+                    <li class="current"><a href="customerfeedback.html">Feedback</a></li>
+                    <li><a href="Map.html">Map</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Customer Feedback</h1>
+    <form id="feedback-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+        <br>
+        <label for="message">Feedback:</label>
+        <textarea id="message" required></textarea>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="thank-you" style="display: none;">
+        <h2>Thank You!</h2>
+        <p>Your feedback has been submitted.</p>
+    </div>
+
+    <script>
+        document.getElementById('feedback-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            document.getElementById('thank-you').style.display = 'block';
+            this.style.display = 'none';
+        });
+    </script>
+
+    
+
+<script lang="javascript" type="text/javascript" src="./javascript_restaurant.js">
+</script>
+</body>
+</html>

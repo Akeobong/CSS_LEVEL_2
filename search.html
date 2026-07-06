@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div id="branding">
+                <h1><span class="highlight">All you can eat&REG;</span> Restaurants</h1>
+            </div>
+        </header>
+    <h1>Search Menu</h1>
+    <input type="text" id="search-box" placeholder="Search for a dish...">
+    <ul id="menu-list">
+        <li>Rice and Stew</li>
+        <li>Jollof Rice</li>
+        <li>Swallow</li>
+        <li>Spaghetti</li>
+        <li>Beans</li>
+        <li>Fried Rice</li>
+        <li>Cold Drinks</li>
+        <li>Alcohol</li>
+    </ul>
+
+    <script>
+        const searchBox = document.getElementById('search-box');
+        const menuList = document.getElementById('menu-list');
+        const menuItems = menuList.getElementsByTagName('li');
+
+        searchBox.addEventListener('keyup', function() {
+            const filter = searchBox.value.toLowerCase();
+            for (let i = 0; i < menuItems.length; i++) {
+                const item = menuItems[i];
+                if (item.innerText.toLowerCase().includes(filter)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            }
+            
+        });
+    </script>
+
+<button class="button_1"><a href="menu.html">Back to Menu</a></button>
+</body>
+</html>

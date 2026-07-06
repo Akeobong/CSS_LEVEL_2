@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DD-CBTECH | Exam Success Starts Here</title>
+    <link rel="stylesheet" href="DD-CBTECH.css">
+    <link rel="icon" href="Screenshot (912).png" type="image/logo">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 70vh;
+        background: linear-gradient(135deg, #f4f6fa 0%, #fa0101f8 60%, #0d0d0d 100%);
+        color: #fff;
+        text-align: center;
+        position: relative;
+      }
+      .hero img {
+        width: 60px;
+        height: 48px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 24px;
+      }
+      .cta-btn {
+        background: #fa0101f8;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 16px 32px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        transition: background 0.3s;
+      }
+      .cta-btn:hover {
+        background: #d10000;
+      }
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 32px;
+        margin: 48px 0;
+      }
+      .feature-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 32px 24px;
+        text-align: center;
+        width: 220px;
+        transition: transform 0.4s;
+      }
+      .feature-card:hover {
+        transform: translateY(-8px) scale(1.04);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      }
+      .feature-card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+      }
+      .about-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        margin: 48px 0;
+      }
+      .about-img {
+        width: 320px;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      }
+      .about-text {
+        max-width: 500px;
+        font-size: 1.15rem;
+        background: #fff;
+        border-radius: 14px;
+        padding: 32px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      }
+      .testimonials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 32px;
+        margin: 48px 0;
+      }
+      .testimonial {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 24px 18px;
+        width: 320px;
+        font-size: 1.05rem;
+        text-align: left;
+      }
+      .testimonial .author {
+        font-weight: bold;
+        color: #fa0101f8;
+        margin-top: 12px;
+      }
+      .video-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 48px 0;
+      }
+      .video-section video {
+        border-radius: 16px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        max-width: 100%;
+      }
+      .contact-section {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        padding: 32px;
+        max-width: 700px;
+        margin: 48px auto;
+        text-align: center;
+      }
+      .contact-section h2 {
+        color: #fa0101f8;
+        margin-bottom: 18px;
+      }
+      .contact-section ul {
+        list-style: none;
+        padding: 0;
+        font-size: 1.1rem;
+      }
+      .contact-section li {
+        margin-bottom: 10px;
+      }
+      .footer {
+        text-align: center;
+        font-size: 1rem;
+        margin: 40px 0 0 0;
+        padding: 20px 0;
+        color: #222;
+        background: #f4f6fa;
+        border-top: 3px solid #fa0101f8;
+        border-radius: 0 0 10px 10px;
+      }
+      .social-links {
+        margin-top: 10px;
+      }
+      .social-links a {
+        color: #222;
+        font-size: 1.5rem;
+        margin: 0 10px;
+        transition: color 0.3s;
+      }
+      .social-links a:hover {
+        color: #fa0101f8 !important;
+      }
+      @media (max-width: 900px) {
+        .features, .testimonials, .about-section {
+          flex-direction: column;
+          align-items: center;
+        }
+        .about-img {
+          width: 90vw;
+        }
+      }
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+      body {
+        padding-top: 120px; /* Adjust based on header height */
+      }
+    </style>
+</head>
+<body>
+    <!-- Header/Nav Bar -->
+    <header>
+        <div class="container">
+            <div id="branding">
+                <img src="Screenshot (912).png" alt="DD-CBTECH Logo">
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li class="current"><a href="landing.html">Home</a></li>
+                    <li><a href="index.html">About</a></li>
+                    <li><a href="students.html">Students</a></li>
+                    <li><a href="Institutions.html">Institutions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Standalone Header Text (outside nav bar, left-aligned, very close to nav) -->
+    <div style="max-width:1100px; margin:0 auto; margin-top:-50px; display:flex; align-items:center;">
+        <h1 style="font-size:2rem; font-weight:900; color:black; margin:0; margin-right:24px;">Exam Success Starts Here</h1>
+    </div>
+
+    <section class="hero">
+  
+  <h1 style="color:#111;">Redefining Exam Preparation & Digital Testing</h1>
+  <p style="color:#111;">Efficient, secure, and student-focused CBT experience. JAMB, WAEC, NECO, ABU-DLC & more!</p>
+        <a href="Institutions.html" class="cta-btn">Get Started</a>
+    </section>
+    
+    <section class="about-section">
+        <img src="jamb cbt1.jpg" alt="CBT Center" class="about-img">
+        <div class="about-text">
+            <h2>About DD-CBTECH</h2>
+            <p>We are redefining exam preparation and digital testing through technology, innovation, and accessibility. As a fully accredited JAMB Registration and Examination Centre, and a trusted partner for WAEC, NECO, ABU-DLC, and other major examination bodies, we are committed to providing an efficient, secure, and student-focused CBT experience.</p>
+        </div>
+    </section>
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon">📚</div>
+            <h3>Comprehensive Exam Coverage</h3>
+            <p>JAMB, WAEC, NECO, ABU-DLC, and more</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">✏️</div>
+            <h3>Flexible Practice</h3>
+            <p>Online and Offline support</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💻</div>
+            <h3>Trusted by Institutions</h3>
+            <p>Used by schools and students across Nigeria</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🧑‍🎓</div>
+            <h3>Affordable Plans</h3>
+            <p>For individuals and schools</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>Secure Testing</h3>
+            <p>Consistent exam-like environment</p>
+        </div>
+    </section>
+    <h2 style="font-size:2rem; font-weight:900; color:black; margin-bottom:24px; text-align:center;">Our Testimonials</h2>
+<section class="testimonials">
+    <div class="testimonial">
+        <p>“CBTechie helped me score 320 in JAMB. Practicing daily really boosted my confidence.”</p>
+        <div class="author">– Ibrahim M., Candidate</div>
+    </div>
+    <div class="testimonial">
+        <p>“We use DD-CBTECH facilities for all our internal mock exams. Reliable, fast, and professional.”</p>
+        <div class="author">– Principal, Elite College</div>
+    </div>
+    <div class="testimonial">
+        <p>“As a partner school, CBTechie has become a game-changer in how we assess students.”</p>
+        <div class="author">– EdTech Consultant</div>
+    </div>
+</section>
+            <h2 style="font-size:2rem; font-weight:900; color:black; margin-bottom:24px; text-align:center;">Our Services</h2>
+    <section class="cbt-details" style="background:#fff; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,0.07); padding:32px; margin:48px auto; max-width:900px;">
+      <ul style="font-size:1.1rem; line-height:2; list-style: none;">
+        <li><strong>JAMB, WAEC, NECO, ABU-DLC Registration:</strong> Accredited center for all major exams, with expert guidance and support.</li>
+        <li><strong>CBT Practice Software:</strong> Access our intelligent platform for daily exam simulations, analytics, and progress tracking.</li>
+        <li><strong>Mock Examinations:</strong> Twice-weekly full CBT mock exams to boost confidence and readiness.</li>
+        <li><strong>Institutional Partnerships:</strong> Schools and organizations can rent our CBT halls, use our software, and get technical support.</li>
+        <li><strong>Mobile Responsive:</strong> Practice and register from any device—smartphone, tablet, or PC.</li>
+        <li><strong>AcadaLoan Assistance:</strong> Free help for tertiary institution aspirants to apply for student loans.</li>
+        <li><strong>Instant Results:</strong> Get feedback, analytics, and printable results after every test.</li>
+      </ul>
+    </section>
+
+                        <h2 style="font-size:2rem; font-weight:900; color:black; margin-bottom:24px; text-align:center;">Why Choose DD-CBTECH</h2>
+    <section class="cbt-details" style="background:#fff; border-radius:14px; box-shadow:0 2px 12px rgba(0,0,0,0.07); padding:32px; margin:48px auto; max-width:900px;">
+      <ul style="font-size:1.1rem; line-height:2; list-style: none;">
+        <li>✅ Accredited by JAMB and trusted by top schools</li>
+        <li>✅ Secure testing environment with CCTV and biometric verification</li>
+        <li>✅ Over 250 CBT-ready computers, fast internet, and uninterrupted power</li>
+        <li>✅ Onsite technical support and trained invigilators</li>
+        <li>✅ Flexible plans for individuals and institutions</li>
+        <li>✅ Consistent exam-like experience for all users</li>
+      </ul>
+    </section>
+
+    <footer class="footer" style="background:#181818; border-top:3px solid #fa0101f8; border-radius:0 0 10px 10px; box-shadow:0 -2px 8px rgba(0,0,0,0.12); padding:40px 0; margin-top:48px; color:#f4f6fa;">
+  <div style="max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:flex-start; gap:32px;">
+    <!-- Contact Info (now aligned left) -->
+    <div style="flex:1 1 320px; min-width:260px; text-align:left;">
+      <h2 style="color:#fa0101f8; font-size:1.3rem; margin-bottom:16px;">Contact Us</h2>
+      <ul style="list-style:none; padding:0; font-size:1.08rem; line-height:2;">
+        <li><strong>📌 Location:</strong> <span style="color:#f4f6fa;">16B Dideolu Estate, Ogba, Lagos</span></li>
+        <li><strong>📞 Phone:</strong> <a href="tel:+2347035802057" style="color:#fa0101f8; text-decoration:none;">+234 703 580 2057</a></li>
+        <li><strong>💬 WhatsApp:</strong> <a href="https://wa.me/2347035802057" target="_blank" rel="noopener noreferrer" style="color:#fa0101f8; text-decoration:none;">Click to Chat</a></li>
+        <li><strong>📧 Email:</strong> <a href="mailto:info@d-degreedigital.com" style="color:#fa0101f8; text-decoration:none;">info@d-degreedigital.com</a></li>
+      </ul>
+    </div>
+    <!-- Social Links -->
+    <div style="flex:1 1 220px; min-width:180px;">
+      <h2 style="color:#fa0101f8; font-size:1.3rem; margin-bottom:16px;">Connect With Us</h2>
+      <div class="social-links" style="margin-top:8px;">
+        <a href="https://facebook.com/YourPage" target="_blank" class="facebook" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com/YourProfile" target="_blank" class="instagram" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@YourUsername" target="_blank" class="tiktok" style="color:#f4f6fa; font-size:1.5rem; margin:0 10px;">
+          <i class="fab fa-tiktok"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:32px; font-size:1rem; color:#f4f6fa;">
+    DD-CBTECH&reg;, Copyright &copy; 2025
+  </div>
+</footer>
+</body>
+</html>
