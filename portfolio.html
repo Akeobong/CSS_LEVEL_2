@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ake — Frontend Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #0f172a;
+  --bg-alt: #1e293b;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #06b6d4;
+  --border: #334155;
+  --gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+  --shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-alt: #ffffff;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --accent: #0891b2;
+  --border: #e2e8f0;
+  --gradient: linear-gradient(135deg, #6366f1, #0891b2);
+  --shadow: 0 4px 30px rgba(0,0,0,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Header */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+[data-theme="light"] header { background: rgba(255,255,255,0.85); }
+.nav-wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.4rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; position: relative; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gradient); border-radius: 2px; }
+.theme-toggle { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: 0.2s; }
+.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.mobile-menu { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-alt); flex-direction: column; padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .mobile-menu { display: block; }
+}
+
+/* Sections */
+section { padding: 5rem 1.5rem; }
+.section-title { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+.section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1.05rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* Hero */
+#hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: var(--gradient); opacity: 0.08; filter: blur(80px); border-radius: 50%; transform: scale(1.5); }
+.hero-content { position: relative; z-index: 1; max-width: 700px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--card); border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+.hero-badge .dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+.hero h1 .gradient-text { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn { padding: 0.85rem 1.8rem; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: 0.2s; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn-primary { background: var(--gradient); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(99,102,241,0.4); }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+@media (max-width: 640px) { .hero h1 { font-size: 2.2rem; } .hero p { font-size: 1rem; } }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: center; }
+@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; text-align: center; } }
+.about-photo { width: 280px; height: 280px; border-radius: 20px; overflow: hidden; margin: 0 auto; border: 3px solid var(--border); box-shadow: var(--shadow); position: relative; }
+.about-photo img, .about-photo .placeholder { width: 100%; height: 100%; object-fit: cover; }
+.about-photo .placeholder { display: flex; align-items: center; justify-content: center; background: var(--gradient); color: #fff; font-size: 4rem; font-weight: 800; }
+.about-text { font-size: 1.05rem; color: var(--text-muted); }
+.about-text strong { color: var(--text); }
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+@media (max-width: 768px) { .about-tags { justify-content: center; } }
+.tag { background: var(--card); border: 1px solid var(--border); padding: 0.4rem 0.9rem; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.tag i { margin-right: 0.3rem; color: var(--primary); }
+
+/* Skills */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem; text-align: center; transition: 0.2s; }
+.skill-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow); }
+.skill-icon { width: 56px; height: 56px; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-size: 1.6rem; color: #fff; }
+.skill-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.skill-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; }
+.skill-bar-wrap { height: 6px; background: var(--bg-alt); border-radius: 999px; overflow: hidden; }
+.skill-bar { height: 100%; border-radius: 999px; width: 0; transition: width 1.2s ease; }
+.skill-pct { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+/* Projects */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: 0.2s; }
+.project-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: var(--shadow); }
+.project-thumb { width: 100%; height: 180px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.3s; }
+.project-card:hover .project-thumb img { transform: scale(1.05); }
+.project-thumb .placeholder { font-size: 3rem; color: var(--text-muted); }
+.project-body { padding: 1.5rem; }
+.project-body h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.project-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.stack-tag { background: var(--bg-alt); border: 1px solid var(--border); padding: 0.25rem 0.7rem; border-radius: 6px; font-size: 0.75rem; color: var(--text-muted); }
+.project-links { display: flex; gap: 0.8rem; }
+.project-links a { font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.3rem; transition: color 0.2s; }
+.project-links a:hover { color: var(--primary); }
+.project-links a:first-child { color: var(--primary); }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-info h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+.contact-info p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.social-links { display: flex; gap: 1rem; }
+.social-links a { width: 44px; height: 44px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--text-muted); transition: 0.2s; }
+.social-links a:hover { color: #fff; background: var(--gradient); border-color: transparent; transform: translateY(-3px); }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form input, .contact-form textarea { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; color: var(--text); font-size: 0.95rem; font-family: inherit; outline: none; transition: 0.2s; }
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+.contact-form input.error, .contact-form textarea.error { border-color: #ef4444; }
+.form-err { font-size: 0.8rem; color: #ef4444; margin-top: -0.5rem; }
+.form-success { background: rgba(34,197,94,0.1); border: 1px solid #22c55e; color: #22c55e; padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.9rem; display: none; }
+.form-success.show { display: block; }
+
+/* Footer */
+footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.88rem; }
+
+/* Back to top */
+.back-top { position: fixed; bottom: 2rem; right: 2rem; width: 46px; height: 46px; border-radius: 50%; background: var(--gradient); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 99; }
+.back-top.show { opacity: 1; pointer-events: auto; }
+.back-top:hover { transform: translateY(-4px); }
+
+/* Animations */
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.6s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="nav-wrap">
+    <a href="#hero" class="logo">Ake.dev</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Available for work</div>
+    <h1>Hi, I'm <span class="gradient-text">Ake</span><br>Frontend Developer</h1>
+    <p>Frontend developer who turns designs into fast, responsive interfaces people actually enjoy using.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View My Work</a>
+      <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title reveal">About Me</h2>
+    <p class="section-sub reveal">Who I am</p>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/7a81ff39f_WhatsAppImage2026-08-03at201210.jpg" alt="Ake" style="object-position: top;">
+      </div>
+      <div class="reveal">
+        <p class="about-text">
+          I'm <strong>Ake</strong> — I build websites. Started with plain HTML and CSS, fell into JavaScript, and been hooked since. I write code that runs in the browser: layouts that don't break on small screens, forms that validate before they submit, dashboards that actually do something.
+          <br><br>
+          I work mostly with <strong>HTML</strong>, <strong>CSS</strong>, and <strong>vanilla JavaScript</strong>. I'm picking up <strong>React</strong> — not there yet, but I can hold my own. Every project I ship teaches me something new, and I'm not shy about being a work in progress.
+        </p>
+        <div class="about-tags">
+          <span class="tag"><i class="fab fa-html5"></i> HTML5</span>
+          <span class="tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+          <span class="tag"><i class="fab fa-js"></i> JavaScript</span>
+          <span class="tag"><i class="fab fa-react"></i> React (learning)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" style="background: var(--bg-alt);">
+  <div class="container">
+    <h2 class="section-title reveal">Skills & Languages</h2>
+    <p class="section-sub reveal">My toolkit</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon" style="background: #e34f26;"><i class="fab fa-html5"></i></div>
+        <h3>HTML5</h3>
+        <p>Semantic markup, accessibility, SEO basics</p>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-pct="85" style="background: #e34f26;"></div></div>
+        <p class="skill-pct">85%</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon" style="background: #1572b6;"><i class="fab fa-css3-alt"></i></div>
+        <h3>CSS3</h3>
+        <p>Flexbox, Grid, animations, responsive design</p>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-pct="80" style="background: #1572b6;"></div></div>
+        <p class="skill-pct">80%</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon" style="background: #f7df1e; color: #000;"><i class="fab fa-js"></i></div>
+        <h3>JavaScript</h3>
+        <p>DOM manipulation, ES6+, form validation</p>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-pct="70" style="background: #f7df1e;"></div></div>
+        <p class="skill-pct">70%</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon" style="background: #61dafb; color: #000;"><i class="fab fa-react"></i></div>
+        <h3>React</h3>
+        <p>Currently learning, adapting to it</p>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-pct="35" style="background: #61dafb;"></div></div>
+        <p class="skill-pct">35%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title reveal">My Work</h2>
+    <p class="section-sub reveal">Stuff I've worked on</p>
+    <div class="projects-grid" id="projectsGrid">
+      <!-- Project 1: ORS -->
+      <div class="project-card reveal">
+        <div class="project-thumb"><img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/34be97f54_03082026_211810_REC.png" alt="Office Reporting System"></div>
+        <div class="project-body">
+          <h3>Office Reporting System (ORS)</h3>
+          <p>An internal tool for managing reports, attendance, and tasks. Built the whole thing — login, signup with validation, role-based dashboards, and an onboarding wizard. Data persists in localStorage.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">localStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="#" onclick="return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" onclick="return false;"><i class="fab fa-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 2: Restaurant -->
+      <div class="project-card reveal">
+        <div class="project-thumb"><img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/f874c6f02_03082026_213306_REC.png" alt="Restaurant Ordering Site"></div>
+        <div class="project-body">
+          <h3>Restaurant Ordering & Reservations</h3>
+          <p>Landing page for a restaurant. Online ordering, table reservations, and a promo banner for their all-you-can-eat deal.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" onclick="return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" onclick="return false;"><i class="fab fa-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 3: Marketplace -->
+      <div class="project-card reveal">
+        <div class="project-thumb"><img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/96c10e826_03082026_213012_REC.png" alt="Marketplace"></div>
+        <div class="project-body">
+          <h3>P2P Marketplace</h3>
+          <p>A marketplace where people list stuff to sell and buyers can browse, search, and reach out to sellers directly.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" onclick="return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" onclick="return false;"><i class="fab fa-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 4: ChopNow -->
+      <div class="project-card reveal">
+        <div class="project-thumb"><img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/69f75ac00_03082026_212843_REC.png" alt="ChopNow Food Delivery"></div>
+        <div class="project-body">
+          <h3>ChopNow — Food Delivery</h3>
+          <p>Food ordering app for the Nigerian market. Pay on delivery, browse restaurants by city — currently covers Lagos, Abuja, and Port Harcourt.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" onclick="return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" onclick="return false;"><i class="fab fa-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 5: Law Firm -->
+      <div class="project-card reveal">
+        <div class="project-thumb"><img src="https://media.base44.com/images/public/69bface05d725b00fcb8ee97/aae07a7f6_03082026_212059_REC.png" alt="Kola Dopamu & Co. Chambers"></div>
+        <div class="project-body">
+          <h3>Kola Dopamu & Co. Chambers</h3>
+          <p>Website for a law firm with offices in Lagos, Abeokuta, and Abuja. Practice areas, team profiles, and a client portal.</p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" onclick="return false;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="#" onclick="return false;"><i class="fab fa-github"></i> Source</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background: var(--bg-alt);">
+  <div class="container">
+    <h2 class="section-title reveal">Get In Touch</h2>
+    <p class="section-sub reveal">Reach out</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Say hello.</h3>
+        <p>If you've got something to build or just want to connect, my DMs are open.</p>
+        <div class="social-links">
+          <a href="#" onclick="return false;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" onclick="return false;" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" onclick="return false;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" onclick="return false;" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div>
+          <input type="text" id="contactName" placeholder="Your name">
+          <p class="form-err" id="err_cName" style="display:none;"></p>
+        </div>
+        <div>
+          <input type="email" id="contactEmail" placeholder="Your email">
+          <p class="form-err" id="err_cEmail" style="display:none;"></p>
+        </div>
+        <div>
+          <textarea id="contactMessage" rows="5" placeholder="Your message"></textarea>
+          <p class="form-err" id="err_cMessage" style="display:none;"></p>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Send Message</button>
+        <div class="form-success" id="formSuccess"><i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Ake. Hand-coded, no frameworks.</p>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('i');
+const savedTheme = localStorage.getItem('portfolio-theme');
+if (savedTheme === 'light') { document.documentElement.setAttribute('data-theme','light'); themeIcon.className = 'fas fa-sun'; }
+themeToggle.addEventListener('click', () => {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  if (isLight) {
+    document.documentElement.removeAttribute('data-theme');
+    themeIcon.className = 'fas fa-moon';
+    localStorage.setItem('portfolio-theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme','light');
+    themeIcon.className = 'fas fa-sun';
+    localStorage.setItem('portfolio-theme', 'light');
+  }
+});
+
+// Mobile menu
+document.getElementById('mobileMenu').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+  // Back to top
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate skill bars
+      if (e.target.classList.contains('skill-card')) {
+        const bar = e.target.querySelector('.skill-bar');
+        bar.style.width = bar.dataset.pct + '%';
+      }
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Contact form validation
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('contactName');
+  const email = document.getElementById('contactEmail');
+  const msg = document.getElementById('contactMessage');
+  const success = document.getElementById('formSuccess');
+  let ok = true;
+
+  [name, email, msg].forEach(el => el.classList.remove('error'));
+  ['err_cName','err_cEmail','err_cMessage'].forEach(id => document.getElementById(id).style.display = 'none');
+  success.classList.remove('show');
+
+  if (!name.value.trim()) { name.classList.add('error'); document.getElementById('err_cName').textContent = 'Please enter your name'; document.getElementById('err_cName').style.display = 'block'; ok = false; }
+  if (!email.value.trim()) { email.classList.add('error'); document.getElementById('err_cEmail').textContent = 'Please enter your email'; document.getElementById('err_cEmail').style.display = 'block'; ok = false; }
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) { email.classList.add('error'); document.getElementById('err_cEmail').textContent = 'Enter a valid email'; document.getElementById('err_cEmail').style.display = 'block'; ok = false; }
+  if (!msg.value.trim()) { msg.classList.add('error'); document.getElementById('err_cMessage').textContent = 'Please enter a message'; document.getElementById('err_cMessage').style.display = 'block'; ok = false; }
+  else if (msg.value.trim().length < 10) { msg.classList.add('error'); document.getElementById('err_cMessage').textContent = 'Message too short (min 10 chars)'; document.getElementById('err_cMessage').style.display = 'block'; ok = false; }
+
+  if (ok) {
+    success.classList.add('show');
+    e.target.reset();
+    setTimeout(() => success.classList.remove('show'), 4000);
+  }
+});
+</script>
+</body>
+</html>
